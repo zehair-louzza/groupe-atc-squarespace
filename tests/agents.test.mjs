@@ -23,6 +23,10 @@ test('Markdown : une version propre par page, annoncée dans le HTML et les en-t
   assert.match(read('metiers.md'), /Recherche de fuite/);
 });
 
+test('Alias /about : redirigé vers la page du groupe', () => {
+  assert.match(read('.htaccess'), /^RewriteRule \^\(\?:about\|a-propos\)\/\?\$ https:\/\/anelecgroupe\.com\/groupe\.html \[R=301,L\]$/m);
+});
+
 test('robots.txt : Content-Signal dans chaque groupe', () => {
   assert.equal((read('robots.txt').match(/^Content-Signal: search=yes, ai-input=yes, ai-train=yes$/gm) || []).length, 2);
 });

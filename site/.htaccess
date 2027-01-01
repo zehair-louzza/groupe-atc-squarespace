@@ -10,6 +10,8 @@ RewriteEngine On
 # www -> domaine nu (le HTTPS est géré par Hostinger)
 RewriteCond %{HTTP_HOST} ^www\.anelecgroupe\.com$ [NC]
 RewriteRule ^(.*)$ https://anelecgroupe.com/$1 [R=301,L]
+# Alias reconnus par les agents : /about et /a-propos -> page du groupe
+RewriteRule ^(?:about|a-propos)/?$ https://anelecgroupe.com/groupe.html [R=301,L]
 # Serveur MCP (lecture seule)
 RewriteRule ^mcp/?$ api/mcp.php [L]
 # Version Markdown si le client la demande (Accept: text/markdown)

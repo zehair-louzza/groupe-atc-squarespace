@@ -36,7 +36,8 @@ export function areaServed() {
 
 function organization(config, base) {
   return {
-    '@type': ['HomeAndConstructionBusiness', 'GeneralContractor'],
+    // LocalBusiness est le type parent : explicité car certains agents ne reconnaissent pas les sous-types.
+    '@type': ['LocalBusiness', 'HomeAndConstructionBusiness', 'GeneralContractor'],
     '@id': `${base}/#entreprise`,
     name: config.brand,
     legalName: legal.registeredName,
