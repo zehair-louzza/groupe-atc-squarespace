@@ -9,6 +9,14 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let current = 0, timer = null, paused = reduced;
 
+  // Photos 2 à 6 : ajoutées après le chargement de la page, pour ne pas ralentir la première.
+  const photo = (s) => {
+    if (!s.dataset.img) return;
+    const im = new Image(900, 600);
+    im.alt = ''; im.decoding = 'async'; im.src = s.dataset.img;
+    delete s.dataset.img;
+    s.prepend(im);
+  };
   const prepare = (i) => {
     const v = slides[i].querySelector('video');
     if (!v || v.dataset.ready) return;
@@ -19,6 +27,7 @@
   };
   const show = (i) => {
     current = (i + slides.length) % slides.length;
+    photo(slides[current]);
     slides.forEach((s, k) => {
       const on = k === current;
       s.classList.toggle('is-active', on);
@@ -49,4 +58,6 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else if (!paused) show(current); });
   hero.classList.toggle('is-paused', paused);
   show(0);
+  const rest = () => slides.forEach(photo);
+  if (document.readyState === 'complete') rest(); else addEventListener('load', rest, { once: true });
 })();
