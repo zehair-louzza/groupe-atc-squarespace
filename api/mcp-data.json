@@ -191,7 +191,7 @@
           "Installation sanitaire",
           "Mise en sécurité"
         ],
-        "url": "https://anelecgroupe.com/metiers.html#plomberie"
+        "url": "https://anelecgroupe.com/plomberie.html"
       },
       {
         "metier": "Électricité",
@@ -201,7 +201,7 @@
           "Tableau électrique",
           "Levée de réserves"
         ],
-        "url": "https://anelecgroupe.com/metiers.html#electricite"
+        "url": "https://anelecgroupe.com/electricite.html"
       },
       {
         "metier": "Serrurerie",
@@ -210,7 +210,7 @@
           "Remplacement de serrure",
           "Mise en sécurité"
         ],
-        "url": "https://anelecgroupe.com/metiers.html#serrurerie"
+        "url": "https://anelecgroupe.com/serrurerie.html"
       },
       {
         "metier": "Rénovation intérieure",
@@ -220,7 +220,7 @@
           "Carrelage",
           "Petits travaux de bricolage"
         ],
-        "url": "https://anelecgroupe.com/metiers.html#renovation"
+        "url": "https://anelecgroupe.com/renovation-interieure.html"
       },
       {
         "metier": "Maçonnerie",
@@ -228,7 +228,7 @@
           "Travaux de maçonnerie"
         ],
         "note": "Périmètre défini après étude de votre besoin.",
-        "url": "https://anelecgroupe.com/metiers.html#maconnerie"
+        "url": "https://anelecgroupe.com/maconnerie.html"
       },
       {
         "metier": "Menuiserie",
@@ -236,7 +236,7 @@
           "Travaux de menuiserie"
         ],
         "note": "Périmètre défini après étude de votre besoin.",
-        "url": "https://anelecgroupe.com/metiers.html#menuiserie"
+        "url": "https://anelecgroupe.com/menuiserie.html"
       }
     ],
     "formulesMaintenance": [

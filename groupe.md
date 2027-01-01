@@ -1,8 +1,8 @@
 Le groupe
 
-# Un nouveau nom. La même entreprise.
+# GROUPE ATC, anciennement ANELEC.
 
-GROUPE ANELEC TECHNIQUE ET CONCEPTE. GROUPE ATC est la nouvelle dénomination sociale d’ANELEC : la même société, avec une nouvelle présidence. Le domaine anelecgroupe.com est conservé.
+Un nouveau nom, la même entreprise. GROUPE ANELEC TECHNIQUE ET CONCEPTE. GROUPE ATC est la nouvelle dénomination sociale d’ANELEC : la même société, avec une nouvelle présidence. Le domaine anelecgroupe.com est conservé.
 
 Notre approche
 

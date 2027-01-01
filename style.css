@@ -457,3 +457,19 @@ input[readonly]{background:#F6F3EE;color:#2E2520;cursor:not-allowed}
 .key-commitments li{display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .75rem;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);font-size:var(--text-sm,.875rem);line-height:1.2}
 .key-commitments li svg{color:var(--accent);flex:none}
 .key-commitments strong{font-weight:700}
+
+/* --- Appel direct dans l'en-tête (mobile et tablette) --- */
+.header-call{display:none}
+@media (max-width:900px){.header-call{display:inline-flex;align-items:center;gap:var(--space-2);min-height:48px;margin-left:auto;padding:0 var(--space-4);border-radius:var(--radius-pill);background:var(--accent-strong,var(--accent));color:#fff;font-weight:600;text-decoration:none}}
+
+/* --- Pages métiers --- */
+.trade-detail{align-items:start}
+.trade-table{width:100%;border-collapse:collapse;margin-top:var(--space-6);text-align:left}
+.trade-table th,.trade-table td{padding:var(--space-3) var(--space-4) var(--space-3) 0;border-top:1px solid var(--line);vertical-align:top}
+.trade-table thead th{font-size:var(--text-sm);color:var(--muted);border-top:0}
+.trade-table tbody th{width:34%;font-weight:600}
+.trade-photo img{width:100%;height:auto;border-radius:var(--radius)}
+.related-trades{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-6);margin-top:var(--space-5)}
+@media (max-width:560px){.trade-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.trade-table tr,.trade-table tbody th,.trade-table td{display:block;width:auto}.trade-table tbody th{padding-bottom:0}.trade-table td{border-top:0;padding-top:var(--space-1,.25rem)}}
+@media (max-width:400px){.header-call{width:48px;padding:0;justify-content:center;border-radius:50%}.header-call span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+.nowrap{white-space:nowrap}

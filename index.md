@@ -1,6 +1,6 @@
-Maintenance, dépannage & travaux TCE · Paris & Île-de-France
+# Maintenance, dépannage et travaux tous corps d’état à Paris et en Île-de-France
 
-# SIX MÉTIERS, UNE SEULE ENTREPRISE, UN SEUL ENGAGEMENT.
+SIX MÉTIERS, UNE SEULE ENTREPRISE, UN SEUL ENGAGEMENT.
 
 [Demander un devis](https://anelecgroupe.com/contact.html) [Nos métiers](https://anelecgroupe.com/metiers.html)
 
@@ -9,6 +9,8 @@ Notre directeur des travaux cumule plus de 15 ans d’expérience, et chacun de 
 - **6j/7** urgences et astreinte
 - **< 48 h** pour recevoir votre devis
 - **+1 200** interventions par an
+
+## Notre façon de travailler
 
 - ### Écoute
 
@@ -72,12 +74,12 @@ Six métiers
 
 ## Nos métiers
 
-- [Plomberie](https://anelecgroupe.com/metiers.html#plomberie)
-- [Électricité](https://anelecgroupe.com/metiers.html#electricite)
-- [Serrurerie](https://anelecgroupe.com/metiers.html#serrurerie)
-- [Rénovation intérieure](https://anelecgroupe.com/metiers.html#renovation)
-- [Maçonnerie](https://anelecgroupe.com/metiers.html#maconnerie)
-- [Menuiserie](https://anelecgroupe.com/metiers.html#menuiserie)
+- [Plomberie](https://anelecgroupe.com/plomberie.html)
+- [Électricité](https://anelecgroupe.com/electricite.html)
+- [Serrurerie](https://anelecgroupe.com/serrurerie.html)
+- [Rénovation intérieure](https://anelecgroupe.com/renovation-interieure.html)
+- [Maçonnerie](https://anelecgroupe.com/maconnerie.html)
+- [Menuiserie](https://anelecgroupe.com/menuiserie.html)
 
 Visuels d’illustration, sans lien avec des chantiers clients.
 
@@ -108,6 +110,34 @@ Un ancrage francilien
 Choisissez un département, puis votre commune : votre demande de devis sera pré-remplie avec la ville choisie. Siège au 9 RUE DES COLONNES, Paris 2e ; les conditions de déplacement sont précisées dans chaque proposition.
 
 Zone d’intervention : Paris (75), Seine-et-Marne (77), Yvelines (78), Essonne (91), Hauts-de-Seine (92), Seine-Saint-Denis (93), Val-de-Marne (94), Val-d’Oise (95).
+
+Questions fréquentes
+
+## Vos questions, nos réponses.
+
+### Dans quelles villes intervenez-vous ?
+
+GROUPE ATC intervient à Paris et dans les huit départements d’Île-de-France : 75, 77, 78, 91, 92, 93, 94 et 95. Les conditions de déplacement sont précisées dans chaque devis.
+
+### Quels travaux réalisez-vous ?
+
+Six métiers : plomberie, électricité, serrurerie, rénovation intérieure, maçonnerie et menuiserie, en dépannage, en travaux ou dans le cadre d’un contrat de maintenance.
+
+### En combien de temps reçoit-on un devis ?
+
+En moins de 48 h. Le devis est gratuit et précise le périmètre avant toute intervention.
+
+### Intervenez-vous en urgence ?
+
+Oui, urgences et astreinte sont assurées 6 jours sur 7. Appelez le 01 84 80 93 85 : la disponibilité et le délai sont confirmés pendant l’appel. En cas de danger immédiat, appelez d’abord le 112.
+
+### Travaillez-vous pour les particuliers et les professionnels ?
+
+Oui. Nous intervenons dans les appartements et maisons comme dans les bureaux, commerces et locaux d’activité.
+
+### ANELEC et GROUPE ATC, est-ce la même entreprise ?
+
+Oui. GROUPE ATC est la nouvelle dénomination d’ANELEC : même société et même SIREN (933 108 607), avec une nouvelle présidence.
 
 Parlons de votre besoin
 

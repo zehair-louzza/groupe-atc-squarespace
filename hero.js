@@ -39,7 +39,7 @@
   const setPaused = (p) => {
     paused = p;
     hero.classList.toggle('is-paused', p);
-    pauseBtn.setAttribute('aria-label', p ? 'Reprendre la vidéo' : 'Mettre la vidéo en pause');
+    pauseBtn.setAttribute('aria-label', p ? 'Reprendre le défilement' : 'Mettre le défilement en pause');
     pauseBtn.classList.toggle('on', p);
     slides[current].querySelector('video')?.[p ? 'pause' : 'play']?.()?.catch?.(() => {});
     clearTimeout(timer);

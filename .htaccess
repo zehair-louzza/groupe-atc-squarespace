@@ -57,6 +57,42 @@ Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </metiers.md
 <Files "metiers.md">
 Header set Link '<https://anelecgroupe.com/metiers.html>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"'
 </Files>
+<Files "plomberie.html">
+Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </plomberie.md>; rel="alternate"; type="text/markdown"'
+</Files>
+<Files "plomberie.md">
+Header set Link '<https://anelecgroupe.com/plomberie.html>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"'
+</Files>
+<Files "electricite.html">
+Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </electricite.md>; rel="alternate"; type="text/markdown"'
+</Files>
+<Files "electricite.md">
+Header set Link '<https://anelecgroupe.com/electricite.html>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"'
+</Files>
+<Files "serrurerie.html">
+Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </serrurerie.md>; rel="alternate"; type="text/markdown"'
+</Files>
+<Files "serrurerie.md">
+Header set Link '<https://anelecgroupe.com/serrurerie.html>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"'
+</Files>
+<Files "renovation-interieure.html">
+Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </renovation-interieure.md>; rel="alternate"; type="text/markdown"'
+</Files>
+<Files "renovation-interieure.md">
+Header set Link '<https://anelecgroupe.com/renovation-interieure.html>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"'
+</Files>
+<Files "maconnerie.html">
+Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </maconnerie.md>; rel="alternate"; type="text/markdown"'
+</Files>
+<Files "maconnerie.md">
+Header set Link '<https://anelecgroupe.com/maconnerie.html>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"'
+</Files>
+<Files "menuiserie.html">
+Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </menuiserie.md>; rel="alternate"; type="text/markdown"'
+</Files>
+<Files "menuiserie.md">
+Header set Link '<https://anelecgroupe.com/menuiserie.html>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"'
+</Files>
 <Files "partenariat.html">
 Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </partenariat.md>; rel="alternate"; type="text/markdown"'
 </Files>
