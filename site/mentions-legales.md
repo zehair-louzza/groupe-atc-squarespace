@@ -65,7 +65,9 @@ GROUPE ATC dispose d’une assurance responsabilité civile professionnelle et d
 
 ## Médiation de la consommation
 
-Conformément aux articles L612-1 et suivants du Code de la consommation, le client particulier peut recourir gratuitement à un médiateur de la consommation après une réclamation écrite préalable auprès de GROUPE ATC. Les coordonnées du médiateur seront indiquées sur cette page. Pour toute réclamation, écrivez à [contact@anelecgroupe.com](mailto:contact@anelecgroupe.com).
+Conformément aux articles L612-1 et suivants du Code de la consommation, le client particulier peut recourir gratuitement au médiateur de la consommation suivant, après une réclamation écrite préalable restée sans réponse satisfaisante auprès de GROUPE ATC :
+
+**CM2C – Centre de la Médiation de la Consommation de Conciliateurs de Justice** 49 rue de Ponthieu, 75008 Paris [www.cm2c.net](https://www.cm2c.net)
 
 ## Données personnelles
 

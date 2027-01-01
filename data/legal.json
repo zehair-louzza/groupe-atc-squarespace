@@ -80,6 +80,10 @@
     "checkedOn": "2026-11-02",
     "note": "Hébergeur prévu pour la mise en ligne sur anelecgroupe.com."
   },
-  "consumerMediator": null,
+  "consumerMediator": {
+    "name": "CM2C – Centre de la Médiation de la Consommation de Conciliateurs de Justice",
+    "address": "49 rue de Ponthieu, 75008 Paris",
+    "website": "https://www.cm2c.net"
+  },
   "consumerMediatorNote": "Obligatoire pour les clients particuliers (Code de la consommation, art. L612-1). Nom, adresse et site du médiateur à fournir par l’entreprise avant publication."
 }
