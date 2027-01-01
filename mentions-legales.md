@@ -75,7 +75,7 @@ Conformément aux articles L612-1 et suivants du Code de la consommation, le cli
 
 **Données concernées :** les informations saisies dans le formulaire de contact ou adressées par courriel ou par téléphone (nom, coordonnées, commune, description du besoin, et pour les professionnels le nom de l’entreprise et le numéro SIRET).
 
-**Transmission :** le formulaire envoie votre demande par courriel à contact@anelecgroupe.com. Elle transite par l’hébergeur du site (Hostinger International Limited) et par le service de messagerie de l’entreprise (Zoho Mail, centre de données européen). Le site n’enregistre pas les demandes dans une base de données ; seule une empreinte technique anonymisée de l’adresse IP est conservée une heure pour limiter les envois abusifs.
+**Transmission :** le formulaire envoie votre demande par courriel à contact@anelecgroupe.com. Elle transite par l’hébergeur du site (Hostinger International Limited) et par le service de messagerie de l’entreprise (Zoho Mail, centre de données européen). Le site n’enregistre pas les demandes dans une base de données ; seule une empreinte hachée de l’adresse IP est conservée pour limiter les envois abusifs ; elle expire après une heure et elle est effacée à l’envoi suivant.
 
 **Finalités et base légale :** répondre à votre demande, établir un devis et assurer le suivi de la relation (mesures précontractuelles et intérêt légitime de l’entreprise). Les données ne sont ni vendues ni cédées à des tiers.
 
