@@ -154,6 +154,7 @@ test('SEO : données structurées, B2B/B2C, robots et llms.txt', async () => {
     const m=h.match(/<script type="application\/ld\+json">(.*?)<\/script>/);assert.ok(m,f+' sans JSON-LD');
     const g=JSON.parse(m[1])['@graph'];
     assert.ok(g.some(n=>[].concat(n['@type']).includes('HomeAndConstructionBusiness')));
+    assert.ok(g.some(n=>n.sameAs?.includes(config.googleProfile)&&n.hasMap===config.googleProfile));
     assert.ok(!JSON.stringify(g).match(/aggregateRating|review|priceRange|openingHours/),'aucune donnée inventée');
     const title=h.match(/<title>(.*?)<\/title>/)[1];assert.ok(title.length<=70,f+' titre trop long');
     const d=h.match(/name="description" content="(.*?)"/)[1];assert.ok(d.length>=110&&d.length<=160,f+' description '+d.length);
