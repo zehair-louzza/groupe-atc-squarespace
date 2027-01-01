@@ -130,10 +130,14 @@ export function structuredData(config, page, body = '') {
 /** Robots d'indexation classiques et moteurs de réponse IA autorisés une fois le site publié. */
 export const AI_CRAWLERS = ['Googlebot', 'Bingbot', 'Google-Extended', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexity-User', 'ClaudeBot', 'Claude-SearchBot', 'Applebot', 'Applebot-Extended', 'DuckDuckBot', 'YandexBot', 'Qwantbot', 'CCBot', 'Amazonbot', 'meta-externalagent', 'MistralAI-User'];
 
+/** Usages autorisés (contentsignals.org) : recherche et réponses IA. L'entraînement (ai-train) n'est volontairement
+ *  pas déclaré : ni accordé ni refusé tant que l'entreprise n'a pas tranché. */
+export const CONTENT_SIGNAL = 'search=yes, ai-input=yes';
+
 export function robotsTxt(config) {
   const base = `https://${config.domain}`;
   if (!config.publicationApproved) return `# Préparation : indexation désactivée tant que publicationApproved=false\nUser-agent: *\nDisallow: /\n`;
-  return `# GROUPE ATC — ${config.domain}\n# Moteurs de recherche et moteurs de réponse IA bienvenus.\n${AI_CRAWLERS.map(a => `User-agent: ${a}`).join('\n')}\nAllow: /\n\nUser-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: ${base}/sitemap.xml\n`;
+  return `# GROUPE ATC — ${config.domain}\n# Moteurs de recherche et moteurs de réponse IA bienvenus.\n${AI_CRAWLERS.map(a => `User-agent: ${a}`).join('\n')}\nContent-Signal: ${CONTENT_SIGNAL}\nAllow: /\n\nUser-agent: *\nContent-Signal: ${CONTENT_SIGNAL}\nAllow: /\nDisallow: /404.html\n\nSitemap: ${base}/sitemap.xml\n`;
 }
 
 export function sitemapXml(urls, lastmod) {
@@ -163,6 +167,11 @@ export function llmsTxt(config, pages) {
 ## Pages
 
 ${pages.map(p => `- [${p.title}](${p.file === 'index.html' ? `${base}/` : `${base}/${p.file}`}) : ${p.description}`).join('\n')}
+
+## Accès pour agents
+
+- [Accueil en Markdown](${base}/index.md) : chaque page existe aussi en .md, ou avec l’en-tête Accept: text/markdown.
+- [Carte du serveur MCP](${base}/.well-known/mcp/server-card.json) : serveur en lecture seule sur ${base}/mcp (prestations, zone, coordonnées, lien de devis prérempli).
 
 ## Identité légale
 

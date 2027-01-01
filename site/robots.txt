@@ -19,9 +19,11 @@ User-agent: CCBot
 User-agent: Amazonbot
 User-agent: meta-externalagent
 User-agent: MistralAI-User
+Content-Signal: search=yes, ai-input=yes
 Allow: /
 
 User-agent: *
+Content-Signal: search=yes, ai-input=yes
 Allow: /
 Disallow: /404.html
 

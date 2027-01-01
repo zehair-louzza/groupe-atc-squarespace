@@ -1,0 +1,162 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "name": "com.anelecgroupe/groupe-atc",
+  "title": "GROUPE ATC",
+  "version": "1.0.0",
+  "protocolVersion": "2025-11-25",
+  "serverInfo": {
+    "name": "groupe-atc",
+    "title": "GROUPE ATC",
+    "version": "1.0.0"
+  },
+  "description": "Services, zone d’intervention, coordonnées et devis de GROUPE ATC (lecture seule).",
+  "websiteUrl": "https://anelecgroupe.com/",
+  "documentationUrl": "https://anelecgroupe.com/llms.txt",
+  "url": "https://anelecgroupe.com/mcp",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://anelecgroupe.com/mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://anelecgroupe.com/mcp",
+      "supportedProtocolVersions": [
+        "2025-11-25",
+        "2025-06-18",
+        "2025-03-26"
+      ]
+    }
+  ],
+  "capabilities": {
+    "tools": {}
+  },
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
+  "instructions": "Informations publiques de GROUPE ATC (anciennement ANELEC), maintenance multitechnique, dépannage et travaux en Île-de-France. Lecture seule : aucune demande n’est envoyée ; la personne valide et envoie elle-même le formulaire de devis.",
+  "tools": [
+    {
+      "name": "get_company_info",
+      "title": "Identité et coordonnées",
+      "description": "Identité légale, coordonnées, zone d’intervention et engagements publiés de GROUPE ATC (ex-ANELEC).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_services",
+      "title": "Prestations",
+      "description": "Liste les métiers et prestations de GROUPE ATC ainsi que les formules de maintenance proposées.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "check_service_area",
+      "title": "Zone d’intervention",
+      "description": "Indique si un code postal français se trouve dans la zone d’intervention (Île-de-France).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code_postal": {
+            "type": "string",
+            "pattern": "^[0-9]{5}$",
+            "description": "Code postal à 5 chiffres, ex. 94000"
+          }
+        },
+        "required": [
+          "code_postal"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "prepare_quote_link",
+      "title": "Préparer une demande de devis",
+      "description": "Construit un lien vers le formulaire de devis prérempli. N’envoie rien : la personne complète ses coordonnées et envoie la demande elle-même.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "besoin": {
+            "type": "string",
+            "enum": [
+              "Dépannage",
+              "Travaux",
+              "Maintenance",
+              "Partenariat"
+            ],
+            "description": "Nature du besoin"
+          },
+          "metier": {
+            "type": "string",
+            "enum": [
+              "Plomberie",
+              "Électricité",
+              "Serrurerie",
+              "Rénovation intérieure",
+              "Maçonnerie",
+              "Menuiserie",
+              "Plusieurs métiers"
+            ],
+            "description": "Métier concerné"
+          },
+          "profil": {
+            "type": "string",
+            "enum": [
+              "Professionnel",
+              "Particulier"
+            ],
+            "description": "Type de client"
+          },
+          "formule": {
+            "type": "string",
+            "enum": [
+              "Essentiel",
+              "Suivi",
+              "Continuité"
+            ],
+            "description": "Formule de maintenance à étudier (implique besoin = Maintenance)"
+          },
+          "urgent": {
+            "type": "boolean",
+            "description": "Intervention urgente"
+          }
+        },
+        "required": [
+          "besoin"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

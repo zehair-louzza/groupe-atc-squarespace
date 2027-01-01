@@ -5,6 +5,7 @@
    - Icônes et polices sont versionnées ; les régénérer avec `npm run build:assets`
    ========================================================================== */
 import { robotsTxt, sitemapXml, llmsTxt } from './src/seo.mjs';
+import { pageMarkdown, mdFile, mcpData, serverCard, webmcpJs } from './src/agents.mjs';
 import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { shell, home, maintenance, trades, partnership, legalNotice, group, contact, information, notFound, esc } from './src/templates.mjs';
@@ -34,12 +35,22 @@ function htaccess(config) {
 Options -Indexes
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
+AddType 'text/markdown; charset=UTF-8' .md
+AddType 'text/plain; charset=UTF-8' .txt
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
 # www -> domaine nu (le HTTPS est géré par Hostinger)
 RewriteCond %{HTTP_HOST} ^www\\.${host}$ [NC]
 RewriteRule ^(.*)$ https://${config.domain}/$1 [R=301,L]
+# Serveur MCP (lecture seule)
+RewriteRule ^mcp/?$ api/mcp.php [L]
+# Version Markdown si le client la demande (Accept: text/markdown)
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteRule ^$ index.md [L]
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteCond %{DOCUMENT_ROOT}/$1.md -f
+RewriteRule ^([a-z0-9-]+)(?:\\.html)?/?$ $1.md [L]
 # Adresses sans .html : /maintenance -> maintenance.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
@@ -54,11 +65,28 @@ Header always set X-Content-Type-Options "nosniff"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set X-Frame-Options "SAMEORIGIN"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-${config.publicationApproved ? '' : 'Header always set X-Robots-Tag "noindex, nofollow"\n'}</IfModule>
+${config.publicationApproved ? '' : 'Header always set X-Robots-Tag "noindex, nofollow"\n'}# Ressources pour agents (RFC 8288) et négociation HTML / Markdown
+<FilesMatch "\\.(html|md)$">
+Header append Vary "Accept"
+</FilesMatch>
+${pages.map(p => `<Files "${p.file}">
+Header set Link "</llms.txt>; rel=\\"describedby\\"; type=\\"text/plain\\", </${mdFile(p.file)}>; rel=\\"alternate\\"; type=\\"text/markdown\\""
+</Files>
+<Files "${mdFile(p.file)}">
+Header set Link "<https://${config.domain}/${p.file === 'index.html' ? '' : p.file}>; rel=\\"canonical\\", </llms.txt>; rel=\\"describedby\\"; type=\\"text/plain\\""
+</Files>`).join('\n')}
+<Files "server-card.json">
+Header set Access-Control-Allow-Origin "*"
+Header set Access-Control-Allow-Methods "GET"
+Header set Access-Control-Allow-Headers "Content-Type"
+Header set Cache-Control "public, max-age=3600"
+</Files>
+</IfModule>
 
 <IfModule mod_expires.c>
 ExpiresActive On
 ExpiresByType text/html "access plus 0 seconds"
+ExpiresByType text/markdown "access plus 0 seconds"
 ExpiresByType text/css "access plus 7 days"
 ExpiresByType application/javascript "access plus 7 days"
 ExpiresByType image/svg+xml "access plus 30 days"
@@ -83,7 +111,11 @@ export async function build({ assets = false } = {}) {
   const site = new URL('./site/', root);
   await fs.mkdir(site, { recursive: true });
 
-  for (const p of pages) await fs.writeFile(new URL(p.file, site), shell(config, p, p.content(config), visible.length > 0));
+  for (const p of pages) {
+    const body = p.content(config);
+    await fs.writeFile(new URL(p.file, site), shell(config, p, body, visible.length > 0));
+    await fs.writeFile(new URL(mdFile(p.file), site), pageMarkdown(config, p, body));
+  }
   await fs.writeFile(new URL('404.html', site), shell(config, { file: '404.html', title: 'Page introuvable', description: 'Cette page n’existe pas ou a été déplacée.' }, notFound(config)));
 
   if (visible.length) {
@@ -98,6 +130,10 @@ export async function build({ assets = false } = {}) {
   await fs.writeFile(new URL('.htaccess', site), htaccess(config));
   await fs.writeFile(new URL('robots.txt', site), robotsTxt(config));
   await fs.writeFile(new URL('llms.txt', site), llmsTxt(config, pages));
+  await fs.writeFile(new URL('webmcp.js', site), webmcpJs(config));
+  await fs.writeFile(new URL('api/mcp-data.json', site), JSON.stringify(mcpData(config), null, 2) + '\n');
+  await fs.mkdir(new URL('.well-known/mcp/', site), { recursive: true });
+  await fs.writeFile(new URL('.well-known/mcp/server-card.json', site), JSON.stringify(serverCard(config), null, 2) + '\n');
   if (config.publicationApproved) {
     await fs.writeFile(new URL('sitemap.xml', site), sitemapXml(urls, new Date().toISOString().slice(0, 10)));
   } else await fs.rm(new URL('sitemap.xml', site), { force: true });
