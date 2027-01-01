@@ -32,57 +32,58 @@ Header always set X-Content-Type-Options "nosniff"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set X-Frame-Options "SAMEORIGIN"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+# Guillemets simples : LiteSpeed n'interprète pas \" et l'enverrait tel quel.
 # Ressources pour agents (RFC 8288) et négociation HTML / Markdown
 <FilesMatch "\.(html|md)$">
 Header append Vary "Accept"
 </FilesMatch>
 <Files "index.html">
-Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\""
+Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown"'
 </Files>
 <Files "index.md">
-Header set Link "<https://anelecgroupe.com/>; rel=\"canonical\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+Header set Link '<https://anelecgroupe.com/>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"'
 </Files>
 <Files "maintenance.html">
-Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </maintenance.md>; rel=\"alternate\"; type=\"text/markdown\""
+Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </maintenance.md>; rel="alternate"; type="text/markdown"'
 </Files>
 <Files "maintenance.md">
-Header set Link "<https://anelecgroupe.com/maintenance.html>; rel=\"canonical\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+Header set Link '<https://anelecgroupe.com/maintenance.html>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"'
 </Files>
 <Files "metiers.html">
-Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </metiers.md>; rel=\"alternate\"; type=\"text/markdown\""
+Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </metiers.md>; rel="alternate"; type="text/markdown"'
 </Files>
 <Files "metiers.md">
-Header set Link "<https://anelecgroupe.com/metiers.html>; rel=\"canonical\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+Header set Link '<https://anelecgroupe.com/metiers.html>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"'
 </Files>
 <Files "partenariat.html">
-Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </partenariat.md>; rel=\"alternate\"; type=\"text/markdown\""
+Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </partenariat.md>; rel="alternate"; type="text/markdown"'
 </Files>
 <Files "partenariat.md">
-Header set Link "<https://anelecgroupe.com/partenariat.html>; rel=\"canonical\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+Header set Link '<https://anelecgroupe.com/partenariat.html>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"'
 </Files>
 <Files "groupe.html">
-Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </groupe.md>; rel=\"alternate\"; type=\"text/markdown\""
+Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </groupe.md>; rel="alternate"; type="text/markdown"'
 </Files>
 <Files "groupe.md">
-Header set Link "<https://anelecgroupe.com/groupe.html>; rel=\"canonical\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+Header set Link '<https://anelecgroupe.com/groupe.html>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"'
 </Files>
 <Files "contact.html">
-Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </contact.md>; rel=\"alternate\"; type=\"text/markdown\""
+Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </contact.md>; rel="alternate"; type="text/markdown"'
 </Files>
 <Files "contact.md">
-Header set Link "<https://anelecgroupe.com/contact.html>; rel=\"canonical\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+Header set Link '<https://anelecgroupe.com/contact.html>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"'
 </Files>
 <Files "informations.html">
-Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </informations.md>; rel=\"alternate\"; type=\"text/markdown\""
+Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </informations.md>; rel="alternate"; type="text/markdown"'
 </Files>
 <Files "informations.md">
-Header set Link "<https://anelecgroupe.com/informations.html>; rel=\"canonical\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+Header set Link '<https://anelecgroupe.com/informations.html>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"'
 </Files>
 <Files "mentions-legales.html">
-Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </mentions-legales.md>; rel=\"alternate\"; type=\"text/markdown\""
+Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </mentions-legales.md>; rel="alternate"; type="text/markdown"'
 </Files>
 <Files "mentions-legales.md">
-Header set Link "<https://anelecgroupe.com/mentions-legales.html>; rel=\"canonical\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+Header set Link '<https://anelecgroupe.com/mentions-legales.html>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"'
 </Files>
 <Files "server-card.json">
 Header set Access-Control-Allow-Origin "*"
