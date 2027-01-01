@@ -8,6 +8,7 @@ import { robotsTxt, sitemapXml, llmsTxt } from './src/seo.mjs';
 import { TRADE_PAGES } from './src/trades-content.mjs';
 import { pageMarkdown, mdFile, mcpData, serverCard, webmcpJs } from './src/agents.mjs';
 import fs from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { shell, home, maintenance, trades, partnership, legalNotice, group, contact, information, notFound, tradeDetail, esc } from './src/templates.mjs';
 
@@ -30,6 +31,9 @@ export const pages = [
   { file: 'informations.html', title: 'Informations légales et confidentialité', description: 'Identité de GROUPE ATC (SASU, SIREN 933 108 607), coordonnées, données du formulaire et conditions de la proposition de maintenance.', content: information },
   { file: 'mentions-legales.html', title: 'Mentions légales', description: 'Mentions légales de GROUPE ATC (SASU, SIREN 933 108 607) : éditeur, directrice de la publication, hébergeur, médiation, données personnelles et cookies.', content: legalNotice }
 ];
+
+// Conserve la date connue tant que le texte (son empreinte) est identique.
+export const modified = (known, hash, today) => known?.hash === hash ? known : { date: today, hash };
 
 function htaccess(config) {
   const host = config.domain.replace(/\./g, '\\.');
@@ -119,11 +123,19 @@ export async function build({ assets = false } = {}) {
   const site = new URL('./site/', root);
   await fs.mkdir(site, { recursive: true });
 
+  // Date de dernière modification réelle : elle ne change que si le texte de la page change.
+  const today = new Date().toISOString().slice(0, 10);
+  const previous = await read('./data/lastmod.json').catch(() => ({}));
+  const lastmod = {};
   for (const p of pages) {
     const body = p.content(config);
+    const text = pageMarkdown(config, p, body);
+    const hash = createHash('sha256').update(text).digest('hex').slice(0, 16);
+    lastmod[p.file] = modified(previous[p.file], hash, today);
     await fs.writeFile(new URL(p.file, site), shell(config, p, body, visible.length > 0));
-    await fs.writeFile(new URL(mdFile(p.file), site), pageMarkdown(config, p, body));
+    await fs.writeFile(new URL(mdFile(p.file), site), text);
   }
+  await fs.writeFile(new URL('./data/lastmod.json', root), JSON.stringify(lastmod, null, 2) + '\n');
   await fs.writeFile(new URL('404.html', site), shell(config, { file: '404.html', title: 'Page introuvable', description: 'Cette page n’existe pas ou a été déplacée.' }, notFound(config)));
 
   if (visible.length) {
@@ -143,7 +155,9 @@ export async function build({ assets = false } = {}) {
   await fs.mkdir(new URL('.well-known/mcp/', site), { recursive: true });
   await fs.writeFile(new URL('.well-known/mcp/server-card.json', site), JSON.stringify(serverCard(config), null, 2) + '\n');
   if (config.publicationApproved) {
-    await fs.writeFile(new URL('sitemap.xml', site), sitemapXml(urls, new Date().toISOString().slice(0, 10)));
+    await fs.writeFile(new URL('sitemap.xml', site), sitemapXml(urls, Object.fromEntries(pages.map((p, i) => [urls[i], lastmod[p.file].date]))));
+    // Clé IndexNow : publique par principe, elle prouve seulement que le domaine nous appartient.
+    await fs.writeFile(new URL(`${config.indexNowKey}.txt`, site), config.indexNowKey);
   } else await fs.rm(new URL('sitemap.xml', site), { force: true });
 
   const manifest = pages.map(({ file, title, description }) => ({ file, title, description, slug: file === 'index.html' ? '/' : '/' + file.replace('.html', ''), status: 'draft', suggestedBlocks: ['text', 'image', 'button', 'form-where-applicable'] }));

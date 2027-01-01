@@ -145,8 +145,9 @@ export function robotsTxt(config) {
   return `# GROUPE ATC — ${config.domain}\n# Moteurs de recherche et moteurs de réponse IA bienvenus.\n${AI_CRAWLERS.map(a => `User-agent: ${a}`).join('\n')}\nContent-Signal: ${CONTENT_SIGNAL}\nAllow: /\n\nUser-agent: *\nContent-Signal: ${CONTENT_SIGNAL}\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`;
 }
 
+// lastmod : une date commune, ou un objet { adresse: date }
 export function sitemapXml(urls, lastmod) {
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u}</loc><lastmod>${lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u}</loc><lastmod>${typeof lastmod === 'string' ? lastmod : lastmod[u]}</lastmod></url>`).join('\n')}\n</urlset>\n`;
 }
 
 /** llms.txt : résumé factuel destiné aux moteurs de réponse IA (proposition llmstxt.org). */

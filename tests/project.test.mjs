@@ -243,3 +243,37 @@ test('Accueil : titres sans saut de niveau, appel direct, aucune vidéo absente'
   assert.match(h,/class="header-call" href="tel:\+33184809385"/);
   for(const m of h.matchAll(/data-src="\/(assets\/video\/[^"]+)"/g))fs.accessSync('site/'+m[1]);
 });
+
+test('Sitemap : date propre à chaque page, stable si le texte ne change pas',async()=>{
+  const { modified, pages }=await import('../build.mjs');
+  const map=fs.readFileSync('site/sitemap.xml','utf8'),marks=JSON.parse(fs.readFileSync('data/lastmod.json','utf8'));
+  for(const p of pages){
+    const u='https://anelecgroupe.com/'+(p.file==='index.html'?'':p.file);
+    assert.ok(map.includes(`<loc>${u}</loc><lastmod>${marks[p.file].date}</lastmod>`),u);
+  }
+  const known={date:'2026-01-05',hash:'a'};
+  assert.equal(modified(known,'a','2027-01-02').date,'2026-01-05');
+  assert.equal(modified(known,'b','2027-01-02').date,'2027-01-02');
+  assert.equal(modified(undefined,'b','2027-01-02').date,'2027-01-02');
+});
+
+test('IndexNow : clé publiée, seules les pages modifiées sont signalées',async()=>{
+  const { payload }=await import('../scripts/indexnow.mjs');
+  const config=JSON.parse(fs.readFileSync('data/site.json','utf8')),key=config.indexNowKey;
+  assert.match(key,/^[a-f0-9]{32}$/);
+  assert.equal(fs.readFileSync(`site/${key}.txt`,'utf8'),key);
+  const urls=c=>payload(config,c,['index.md','contact.md']).urlList;
+  assert.deepEqual(urls(['index.md','plomberie.html','plomberie.md','style.css','api/x.md']),['https://anelecgroupe.com/','https://anelecgroupe.com/plomberie.html']);
+  assert.deepEqual(urls(['style.css']),[]);
+  assert.deepEqual(urls([`${key}.txt`]),['https://anelecgroupe.com/','https://anelecgroupe.com/contact.html']);
+});
+
+test('Accueil : une seule photo de bandeau dans le HTML, les autres après chargement',()=>{
+  const h=fs.readFileSync('site/index.html','utf8');
+  const stage=h.slice(h.indexOf('class="atc-stage"'),h.indexOf('class="atc-veil"'));
+  assert.equal([...stage.matchAll(/<img /g)].length,1);
+  const later=[...stage.matchAll(/data-img="\/([^"]+)"/g)];
+  assert.equal(later.length,5);
+  for(const m of later)fs.accessSync('site/'+m[1]);
+  for(const m of h.matchAll(/srcset="([^"]+)"/g))for(const s of m[1].split(','))fs.accessSync('site'+s.trim().split(' ')[0]);
+});

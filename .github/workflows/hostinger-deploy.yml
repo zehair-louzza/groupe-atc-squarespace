@@ -27,6 +27,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add -A
+          git diff --cached --name-only > /tmp/modifies.txt
           git diff --cached --quiet && { echo "Aucun changement"; exit 0; }
           git commit -qm "Publication depuis ${GITHUB_SHA::7}"
           git push "$url" hostinger-deploy
+      - name: Signaler les pages modifiées à Bing, Yandex… (IndexNow)
+        continue-on-error: true
+        run: |
+          [ -s /tmp/modifies.txt ] || { echo "Aucun changement"; exit 0; }
+          node scripts/indexnow.mjs /tmp/modifies.txt
