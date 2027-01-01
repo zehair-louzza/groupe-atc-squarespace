@@ -18,6 +18,8 @@ test('Markdown : une version propre par page, annoncée dans le HTML et les en-t
     assert.ok(read(file).includes(`type="text/markdown" href="/${file.replace('.html', '.md')}"`), file);
     assert.ok(ht.includes(`<Files "${file}">`), file);
   }
+  assert.doesNotMatch(ht, /^Header.*\\"/m, 'LiteSpeed enverrait les barres obliques');
+  assert.match(ht, /^Header set Link '<\/llms\.txt>; rel="describedby"/m);
   assert.match(read('metiers.md'), /Recherche de fuite/);
 });
 

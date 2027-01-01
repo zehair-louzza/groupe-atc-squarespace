@@ -65,15 +65,16 @@ Header always set X-Content-Type-Options "nosniff"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set X-Frame-Options "SAMEORIGIN"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-${config.publicationApproved ? '' : 'Header always set X-Robots-Tag "noindex, nofollow"\n'}# Ressources pour agents (RFC 8288) et négociation HTML / Markdown
+${config.publicationApproved ? '' : 'Header always set X-Robots-Tag "noindex, nofollow"\n'}# Guillemets simples : LiteSpeed n'interprète pas \\" et l'enverrait tel quel.
+# Ressources pour agents (RFC 8288) et négociation HTML / Markdown
 <FilesMatch "\\.(html|md)$">
 Header append Vary "Accept"
 </FilesMatch>
 ${pages.map(p => `<Files "${p.file}">
-Header set Link "</llms.txt>; rel=\\"describedby\\"; type=\\"text/plain\\", </${mdFile(p.file)}>; rel=\\"alternate\\"; type=\\"text/markdown\\""
+Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </${mdFile(p.file)}>; rel="alternate"; type="text/markdown"'
 </Files>
 <Files "${mdFile(p.file)}">
-Header set Link "<https://${config.domain}/${p.file === 'index.html' ? '' : p.file}>; rel=\\"canonical\\", </llms.txt>; rel=\\"describedby\\"; type=\\"text/plain\\""
+Header set Link '<https://${config.domain}/${p.file === 'index.html' ? '' : p.file}>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"'
 </Files>`).join('\n')}
 <Files "server-card.json">
 Header set Access-Control-Allow-Origin "*"
