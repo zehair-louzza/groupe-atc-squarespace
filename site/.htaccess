@@ -123,6 +123,9 @@ Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </mentions-l
 <Files "mentions-legales.md">
 Header set Link '<https://anelecgroupe.com/mentions-legales.html>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"'
 </Files>
+<Files "mcp-data.json">
+Header set X-Robots-Tag "noindex"
+</Files>
 <Files "server-card.json">
 Header set Access-Control-Allow-Origin "*"
 Header set Access-Control-Allow-Methods "GET"

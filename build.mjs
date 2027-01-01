@@ -80,6 +80,9 @@ Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </${mdFile(p
 <Files "${mdFile(p.file)}">
 Header set Link '<https://${config.domain}/${p.file === 'index.html' ? '' : p.file}>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"'
 </Files>`).join('\n')}
+<Files "mcp-data.json">
+Header set X-Robots-Tag "noindex"
+</Files>
 <Files "server-card.json">
 Header set Access-Control-Allow-Origin "*"
 Header set Access-Control-Allow-Methods "GET"

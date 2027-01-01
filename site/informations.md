@@ -2,7 +2,7 @@ Informations de l’entreprise
 
 # Identité & transparence.
 
-Les informations d’identification de GROUPE ATC, ses coordonnées et le cadre d’utilisation de cette prévisualisation.
+Les informations d’identification de GROUPE ATC, ses coordonnées et le cadre d’utilisation de ce site.
 
 ## Identité de l’entreprise
 

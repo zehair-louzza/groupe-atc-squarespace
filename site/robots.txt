@@ -25,6 +25,5 @@ Allow: /
 User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
-Disallow: /404.html
 
 Sitemap: https://anelecgroupe.com/sitemap.xml

@@ -142,7 +142,7 @@ export const CONTENT_SIGNAL = 'search=yes, ai-input=yes, ai-train=yes';
 export function robotsTxt(config) {
   const base = `https://${config.domain}`;
   if (!config.publicationApproved) return `# Préparation : indexation désactivée tant que publicationApproved=false\nUser-agent: *\nDisallow: /\n`;
-  return `# GROUPE ATC — ${config.domain}\n# Moteurs de recherche et moteurs de réponse IA bienvenus.\n${AI_CRAWLERS.map(a => `User-agent: ${a}`).join('\n')}\nContent-Signal: ${CONTENT_SIGNAL}\nAllow: /\n\nUser-agent: *\nContent-Signal: ${CONTENT_SIGNAL}\nAllow: /\nDisallow: /404.html\n\nSitemap: ${base}/sitemap.xml\n`;
+  return `# GROUPE ATC — ${config.domain}\n# Moteurs de recherche et moteurs de réponse IA bienvenus.\n${AI_CRAWLERS.map(a => `User-agent: ${a}`).join('\n')}\nContent-Signal: ${CONTENT_SIGNAL}\nAllow: /\n\nUser-agent: *\nContent-Signal: ${CONTENT_SIGNAL}\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`;
 }
 
 export function sitemapXml(urls, lastmod) {

@@ -60,6 +60,7 @@ $dir = $base . '/atc-data';
 if (!is_dir($dir)) @mkdir($dir, 0700, true);
 $key = $dir . '/rl-' . hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . ($cfg['salt'] ?? 'atc')) . '.json';
 $now = time(); $hits = [];
+foreach (glob($dir . '/rl-*.json') ?: [] as $old) if (filemtime($old) < $now - 3600) @unlink($old); // empreintes expirées
 if (is_file($key)) $hits = array_filter((array)json_decode((string)file_get_contents($key), true), fn($t) => $t > $now - 3600);
 if (count($hits) >= 5) reply(429, ['ok' => false, 'error' => 'Trop de demandes. Réessayez plus tard ou appelez-nous.']);
 
