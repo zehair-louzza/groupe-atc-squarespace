@@ -130,9 +130,9 @@ export function structuredData(config, page, body = '') {
 /** Robots d'indexation classiques et moteurs de réponse IA autorisés une fois le site publié. */
 export const AI_CRAWLERS = ['Googlebot', 'Bingbot', 'Google-Extended', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexity-User', 'ClaudeBot', 'Claude-SearchBot', 'Applebot', 'Applebot-Extended', 'DuckDuckBot', 'YandexBot', 'Qwantbot', 'CCBot', 'Amazonbot', 'meta-externalagent', 'MistralAI-User'];
 
-/** Usages autorisés (contentsignals.org) : recherche et réponses IA. L'entraînement (ai-train) n'est volontairement
- *  pas déclaré : ni accordé ni refusé tant que l'entreprise n'a pas tranché. */
-export const CONTENT_SIGNAL = 'search=yes, ai-input=yes';
+/** Usages autorisés (contentsignals.org) : recherche, réponses IA et entraînement,
+ *  accord de l'entreprise du 1er janvier 2027. */
+export const CONTENT_SIGNAL = 'search=yes, ai-input=yes, ai-train=yes';
 
 export function robotsTxt(config) {
   const base = `https://${config.domain}`;

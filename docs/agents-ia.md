@@ -9,10 +9,10 @@ Tout est généré par `npm run build` (`src/agents.mjs`, `src/seo.mjs`) à part
 | Serveur MCP, lecture seule | `/mcp` (`site/api/mcp.php`, données dans `site/api/mcp-data.json`) |
 | Carte MCP (SEP-1649) | `/.well-known/mcp/server-card.json` |
 | Outils WebMCP | `site/webmcp.js`, mêmes outils, exécutés par `/mcp` |
-| Content-Signal | `robots.txt` : `search=yes, ai-input=yes` |
+| Content-Signal | `robots.txt` : `search=yes, ai-input=yes, ai-train=yes` |
 
 - Aucun outil n’envoie de demande : `prepare_quote_link` prépare un lien, la personne envoie elle-même le formulaire.
-- `ai-train` n’est pas déclaré (ni accordé ni refusé) : décision de l’entreprise, à fixer dans `CONTENT_SIGNAL` (`src/seo.mjs`).
+- `ai-train=yes` : accord de l’entreprise (1er janvier 2027) ; modifiable dans `CONTENT_SIGNAL` (`src/seo.mjs`).
 - WebMCP et la carte MCP sont des propositions encore en évolution ; l’emplacement de la carte pourra changer.
 - Après publication : vider le cache CDN Hostinger (robots.txt, sitemap, pages), puis contrôler :
 

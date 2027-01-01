@@ -22,7 +22,7 @@ test('Markdown : une version propre par page, annoncée dans le HTML et les en-t
 });
 
 test('robots.txt : Content-Signal dans chaque groupe', () => {
-  assert.equal((read('robots.txt').match(/^Content-Signal: search=yes, ai-input=yes$/gm) || []).length, 2);
+  assert.equal((read('robots.txt').match(/^Content-Signal: search=yes, ai-input=yes, ai-train=yes$/gm) || []).length, 2);
 });
 
 test('Carte MCP : nom, version, adresse et capacités', () => {
