@@ -473,3 +473,4 @@ input[readonly]{background:#F6F3EE;color:#2E2520;cursor:not-allowed}
 @media (max-width:560px){.trade-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.trade-table tr,.trade-table tbody th,.trade-table td{display:block;width:auto}.trade-table tbody th{padding-bottom:0}.trade-table td{border-top:0;padding-top:var(--space-1,.25rem)}}
 @media (max-width:400px){.header-call{width:48px;padding:0;justify-content:center;border-radius:50%}.header-call span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 .nowrap{white-space:nowrap}
+@media (max-width:560px){.page-intro h1 br{display:none}}
