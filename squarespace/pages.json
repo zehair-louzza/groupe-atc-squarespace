@@ -39,9 +39,87 @@
     ]
   },
   {
+    "file": "plomberie.html",
+    "title": "Plombier à Paris et en Île-de-France",
+    "description": "Plomberie à Paris et en Île-de-France : dépannage, recherche de fuite, installation sanitaire et mise en sécurité. Devis écrit en moins de 48 h.",
+    "slug": "/plomberie",
+    "status": "draft",
+    "suggestedBlocks": [
+      "text",
+      "image",
+      "button",
+      "form-where-applicable"
+    ]
+  },
+  {
+    "file": "electricite.html",
+    "title": "Électricien à Paris et en Île-de-France",
+    "description": "Électricité à Paris et en Île-de-France : dépannage, installation, tableau électrique et levée de réserves. Techniciens habilités, devis en moins de 48 h.",
+    "slug": "/electricite",
+    "status": "draft",
+    "suggestedBlocks": [
+      "text",
+      "image",
+      "button",
+      "form-where-applicable"
+    ]
+  },
+  {
+    "file": "serrurerie.html",
+    "title": "Serrurier à Paris et en Île-de-France",
+    "description": "Serrurerie à Paris et en Île-de-France : ouverture de porte, remplacement de serrure et mise en sécurité. Périmètre annoncé avant d’intervenir.",
+    "slug": "/serrurerie",
+    "status": "draft",
+    "suggestedBlocks": [
+      "text",
+      "image",
+      "button",
+      "form-where-applicable"
+    ]
+  },
+  {
+    "file": "renovation-interieure.html",
+    "title": "Rénovation intérieure à Paris et en Île-de-France",
+    "description": "Rénovation intérieure à Paris et en Île-de-France : peinture, plaques de plâtre, carrelage et petits travaux. Une seule équipe, devis en moins de 48 h.",
+    "slug": "/renovation-interieure",
+    "status": "draft",
+    "suggestedBlocks": [
+      "text",
+      "image",
+      "button",
+      "form-where-applicable"
+    ]
+  },
+  {
+    "file": "maconnerie.html",
+    "title": "Travaux de maçonnerie à Paris et en Île-de-France",
+    "description": "Travaux de maçonnerie à Paris et en Île-de-France pour professionnels et particuliers. Périmètre défini après étude de votre besoin, devis écrit.",
+    "slug": "/maconnerie",
+    "status": "draft",
+    "suggestedBlocks": [
+      "text",
+      "image",
+      "button",
+      "form-where-applicable"
+    ]
+  },
+  {
+    "file": "menuiserie.html",
+    "title": "Travaux de menuiserie à Paris et en Île-de-France",
+    "description": "Travaux de menuiserie à Paris et en Île-de-France pour professionnels et particuliers. Périmètre défini après étude de votre besoin, devis écrit.",
+    "slug": "/menuiserie",
+    "status": "draft",
+    "suggestedBlocks": [
+      "text",
+      "image",
+      "button",
+      "form-where-applicable"
+    ]
+  },
+  {
     "file": "partenariat.html",
-    "title": "Partenariat B2B : maintenance et travaux TCE en Île-de-France",
-    "description": "Partenaire multitechnique des professionnels : directeur des travaux +15 ans d’expérience, techniciens +10 ans par métier, contrat cadre multi-sites. Île-de-France.",
+    "title": "Partenariat B2B : maintenance et travaux à Paris (IDF)",
+    "description": "Partenaire multitechnique des professionnels : directeur des travaux +15 ans d’expérience, techniciens +10 ans par métier, contrat cadre multi-sites.",
     "slug": "/partenariat",
     "status": "draft",
     "suggestedBlocks": [

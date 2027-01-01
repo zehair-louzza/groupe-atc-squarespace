@@ -65,7 +65,7 @@ test('Expérience : directeur des travaux +15 ans, techniciens +10 ans (personne
 
 test('Rendered offers and native sources stay within the confirmed trade scope',()=>{
   const excluded=/\bcvc\b|chauffage|ventilation|climatis|nettoy|netyage|propret[eé]|g[eé]nie climatique|facility\s*management|d[eé]senfum|frigor|pompe [aà] chaleur/i;
-  for(const page of ['index','maintenance','metiers','partenariat','groupe','contact','informations']){
+  for(const page of ['index','maintenance','metiers','partenariat','groupe','contact','informations','plomberie','electricite','serrurerie','renovation-interieure','maconnerie','menuiserie']){
     assert.doesNotMatch(fs.readFileSync(`site/${page}.html`,'utf8'),excluded,`Unexpected trade in ${page}.html`);
   }
   for(const page of ['accueil','maintenance','metiers','groupe','contact','informations']){
@@ -148,7 +148,7 @@ test('Contact : champs entreprise et SIRET pour les professionnels', () => {
 
 test('SEO : données structurées, B2B/B2C, robots et llms.txt', async () => {
   const { robotsTxt, llmsTxt, sitemapXml } = await import('../src/seo.mjs');
-  const pagesHtml=['index.html','metiers.html','maintenance.html','contact.html','groupe.html','informations.html'];
+  const pagesHtml=['plomberie.html','electricite.html','serrurerie.html','renovation-interieure.html','maconnerie.html','menuiserie.html','partenariat.html','index.html','metiers.html','maintenance.html','contact.html','groupe.html','informations.html'];
   for(const f of pagesHtml){
     const h=fs.readFileSync(new URL('../site/'+f,import.meta.url),'utf8');
     const m=h.match(/<script type="application\/ld\+json">(.*?)<\/script>/);assert.ok(m,f+' sans JSON-LD');
@@ -214,4 +214,32 @@ test('Formulaire : envoi automatique vers contact@ via SMTP Zoho, sans secret da
   assert.match(contact, /name="site_web"/);
   const ignore = await readFile(new URL('../.gitignore', import.meta.url), 'utf8');
   assert.match(ignore, /atc-mail-config\.php/);
+});
+
+test('Pages métiers : contenu complet, liens internes, FAQ et données structurées',async()=>{
+  const { TRADE_PAGES }=await import('../src/trades-content.mjs');
+  const services=JSON.parse(fs.readFileSync('data/services.json','utf8'));
+  const graph=h=>JSON.parse(h.match(/ld\+json">(.*?)<\/script>/)[1])['@graph'];
+  const hub=fs.readFileSync('site/metiers.html','utf8'),home=fs.readFileSync('site/index.html','utf8'),map=fs.readFileSync('site/sitemap.xml','utf8');
+  assert.deepEqual(TRADE_PAGES.map(t=>t.id),services.families.map(f=>f.id));
+  for(const t of TRADE_PAGES){
+    const h=fs.readFileSync('site/'+t.file,'utf8'),g=graph(h),f=services.families.find(x=>x.id===t.id);
+    assert.deepEqual(Object.keys(t.items),f.items,'prestations = data/services.json');
+    assert.match(h.match(/<h1>(.*?)<\/h1>/)[1],/Paris/);
+    assert.equal(g.filter(n=>n['@type']==='Service').length,1);
+    assert.ok(g.find(n=>n['@type']==='FAQPage').mainEntity.length>=4);
+    assert.equal(g.find(n=>n['@type']==='BreadcrumbList').itemListElement.length,3);
+    for(const page of [hub,home])assert.ok(page.includes(`href="/${t.file}"`),t.file);
+    assert.ok(map.includes('/'+t.file));
+    assert.doesNotMatch(h,/\d\s*€|undefined/);
+  }
+  for(const p of ['index','metiers','partenariat','contact'])assert.ok(graph(fs.readFileSync(`site/${p}.html`,'utf8')).some(n=>n['@type']==='FAQPage'),p);
+});
+
+test('Accueil : titres sans saut de niveau, appel direct, aucune vidéo absente',()=>{
+  const h=fs.readFileSync('site/index.html','utf8');
+  const levels=[...h.matchAll(/<h([1-6])[\s>]/g)].map(m=>+m[1]);
+  levels.forEach((l,i)=>assert.ok(!i||l-levels[i-1]<=1,`h${levels[i-1]} -> h${l}`));
+  assert.match(h,/class="header-call" href="tel:\+33184809385"/);
+  for(const m of h.matchAll(/data-src="\/(assets\/video\/[^"]+)"/g))fs.accessSync('site/'+m[1]);
 });

@@ -4,6 +4,7 @@
  * Aucun avis, note, horaire, prix ou délai inventé.
  */
 import { readFileSync } from 'node:fs';
+import { TRADE_PAGES, tradePage } from './trades-content.mjs';
 const services = JSON.parse(readFileSync(new URL('../data/services.json', import.meta.url), 'utf8'));
 const legal = JSON.parse(readFileSync(new URL('../data/legal.json', import.meta.url), 'utf8'));
 
@@ -66,7 +67,7 @@ function organization(config, base) {
     hasMap: config.googleProfile,
     hasOfferCatalog: {
       '@type': 'OfferCatalog', name: 'Prestations GROUPE ATC',
-      itemListElement: services.families.map(f => ({ '@type': 'Offer', itemOffered: { '@id': `${base}/metiers.html#service-${f.id}` } })),
+      itemListElement: services.families.map(f => ({ '@type': 'Offer', itemOffered: { '@id': `${base}/${tradePage(f.id).file}#service` } })),
     },
   };
 }
@@ -74,10 +75,10 @@ function organization(config, base) {
 function serviceNodes(config, base) {
   const provider = { '@id': `${base}/#entreprise` };
   const list = services.families.map(f => ({
-    '@type': 'Service', '@id': `${base}/metiers.html#service-${f.id}`,
+    '@type': 'Service', '@id': `${base}/${tradePage(f.id).file}#service`,
     name: `${f.title} en Île-de-France`, serviceType: f.title,
     description: `${f.title} en Île-de-France pour les professionnels et les particuliers : ${(f.items || []).join(', ').toLowerCase()}.`,
-    url: `${base}/metiers.html#${f.id}`, provider, areaServed: areaServed(), audience: audiences,
+    url: `${base}/${tradePage(f.id).file}`, provider, areaServed: areaServed(), audience: audiences,
   }));
   list.push({
     '@type': 'Service', '@id': `${base}/maintenance.html#service-maintenance`,
@@ -99,7 +100,7 @@ export function faqFrom(html) {
   return out;
 }
 
-const pageName = { 'index.html': 'Accueil', 'maintenance.html': 'Maintenance', 'metiers.html': 'Métiers', 'partenariat.html': 'Partenariat B2B', 'groupe.html': 'Le groupe', 'contact.html': 'Contact et devis', 'informations.html': 'Informations', 'mentions-legales.html': 'Mentions légales', 'realisations.html': 'Réalisations' };
+const pageName = { 'index.html': 'Accueil', 'maintenance.html': 'Maintenance', 'metiers.html': 'Métiers', 'partenariat.html': 'Partenariat B2B', 'groupe.html': 'Le groupe', 'contact.html': 'Contact et devis', 'informations.html': 'Informations', 'mentions-legales.html': 'Mentions légales', 'realisations.html': 'Réalisations', ...Object.fromEntries(TRADE_PAGES.map(t => [t.file, t.name])) };
 
 export function structuredData(config, page, body = '') {
   const base = `https://${config.domain}`;
@@ -119,10 +120,12 @@ export function structuredData(config, page, body = '') {
     '@type': 'BreadcrumbList', '@id': `${url}#fil`,
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${base}/` },
-      { '@type': 'ListItem', position: 2, name: pageName[page.file] || page.title, item: url },
+      ...(page.parent ? [{ '@type': 'ListItem', position: 2, name: pageName[page.parent], item: `${base}/${page.parent}` }] : []),
+      { '@type': 'ListItem', position: page.parent ? 3 : 2, name: pageName[page.file] || page.title, item: url },
     ],
   });
   if (['index.html', 'metiers.html', 'maintenance.html'].includes(page.file)) graph.push(...serviceNodes(config, base));
+  else if (page.parent) graph.push(...serviceNodes(config, base).filter(n => n['@id'] === `${url}#service`));
   const faq = faqFrom(body);
   if (faq.length) graph.push({ '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: faq });
   const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');

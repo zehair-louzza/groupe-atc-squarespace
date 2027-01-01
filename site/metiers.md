@@ -1,8 +1,8 @@
 Travaux TCE & métiers
 
-# Chaque métier. Un périmètre précis.
+# Plombier, électricien, serrurier et travaux en Île-de-France.
 
-Des interventions ciblées et des travaux intérieurs pour entretenir, remettre en état ou rénover vos espaces.
+Chaque métier, un périmètre précis. Des interventions ciblées et des travaux intérieurs pour entretenir, remettre en état ou rénover vos espaces.
 
 ## Plomberie
 
@@ -11,7 +11,7 @@ Des interventions ciblées et des travaux intérieurs pour entretenir, remettre 
 - Installation sanitaire
 - Mise en sécurité
 
-[Décrire mon besoin](https://anelecgroupe.com/contact.html?besoin=Travaux&metier=Plomberie)
+[En savoir plus : plomberie](https://anelecgroupe.com/plomberie.html) [Décrire mon besoin](https://anelecgroupe.com/contact.html?besoin=Travaux&metier=Plomberie)
 
 ## Électricité
 
@@ -20,7 +20,7 @@ Des interventions ciblées et des travaux intérieurs pour entretenir, remettre 
 - Tableau électrique
 - Levée de réserves
 
-[Décrire mon besoin](https://anelecgroupe.com/contact.html?besoin=Travaux&metier=%C3%89lectricit%C3%A9)
+[En savoir plus : électricité](https://anelecgroupe.com/electricite.html) [Décrire mon besoin](https://anelecgroupe.com/contact.html?besoin=Travaux&metier=%C3%89lectricit%C3%A9)
 
 ## Serrurerie
 
@@ -28,7 +28,7 @@ Des interventions ciblées et des travaux intérieurs pour entretenir, remettre 
 - Remplacement de serrure
 - Mise en sécurité
 
-[Décrire mon besoin](https://anelecgroupe.com/contact.html?besoin=Travaux&metier=Serrurerie)
+[En savoir plus : serrurerie](https://anelecgroupe.com/serrurerie.html) [Décrire mon besoin](https://anelecgroupe.com/contact.html?besoin=Travaux&metier=Serrurerie)
 
 ## Rénovation intérieure
 
@@ -37,7 +37,7 @@ Des interventions ciblées et des travaux intérieurs pour entretenir, remettre 
 - Carrelage
 - Petits travaux de bricolage
 
-[Décrire mon besoin](https://anelecgroupe.com/contact.html?besoin=Travaux&metier=R%C3%A9novation%20int%C3%A9rieure)
+[En savoir plus : rénovation intérieure](https://anelecgroupe.com/renovation-interieure.html) [Décrire mon besoin](https://anelecgroupe.com/contact.html?besoin=Travaux&metier=R%C3%A9novation%20int%C3%A9rieure)
 
 ## Maçonnerie
 
@@ -45,7 +45,7 @@ Des interventions ciblées et des travaux intérieurs pour entretenir, remettre 
 
 Périmètre défini après étude de votre besoin.
 
-[Décrire mon besoin](https://anelecgroupe.com/contact.html?besoin=Travaux&metier=Ma%C3%A7onnerie)
+[En savoir plus : maçonnerie](https://anelecgroupe.com/maconnerie.html) [Décrire mon besoin](https://anelecgroupe.com/contact.html?besoin=Travaux&metier=Ma%C3%A7onnerie)
 
 ## Menuiserie
 
@@ -53,7 +53,7 @@ Périmètre défini après étude de votre besoin.
 
 Périmètre défini après étude de votre besoin.
 
-[Décrire mon besoin](https://anelecgroupe.com/contact.html?besoin=Travaux&metier=Menuiserie)
+[En savoir plus : menuiserie](https://anelecgroupe.com/menuiserie.html) [Décrire mon besoin](https://anelecgroupe.com/contact.html?besoin=Travaux&metier=Menuiserie)
 
 Dépannage
 
@@ -64,6 +64,22 @@ Indiquez le lieu, le métier et les symptômes. La disponibilité et les modalit
 En cas de danger immédiat, n’utilisez pas le formulaire pour attendre une prise en charge. Contactez les services d’urgence ou le gestionnaire du réseau concerné.
 
 [Décrire la situation](https://anelecgroupe.com/contact.html?besoin=Dépannage)
+
+Questions fréquentes
+
+## Avant de nous confier vos travaux.
+
+### Puis-je confier plusieurs métiers en une seule demande ?
+
+Oui. Choisissez « Plusieurs métiers » dans le formulaire : une seule équipe coordonne les lots et vous gardez un seul interlocuteur.
+
+### Quelle différence entre un dépannage, des travaux et un contrat de maintenance ?
+
+Le dépannage répond à une panne. Les travaux modifient, rénovent ou installent. Le contrat de maintenance prévoit 2, 4 ou 12 visites par an pour suivre vos équipements.
+
+### Comment se déroule une intervention ?
+
+Vous décrivez le besoin, nous établissons un devis écrit, l’intervention est planifiée avec vous, puis vous recevez un compte rendu avec photos.
 
 Parlons de votre besoin
 

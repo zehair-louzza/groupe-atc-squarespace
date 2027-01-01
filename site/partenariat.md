@@ -1,6 +1,6 @@
 Partenariat B2B
 
-# Un seul partenaire pour tous vos corps d’état.
+# Un seul partenaire pour tous vos corps d’état en Île-de-France.
 
 Enseignes, galeries commerciales, collectivités, bureaux et gestionnaires de biens : GROUPE ATC met son expérience du terrain et une équipe dédiée au service de vos bâtiments, à Paris et dans toute l’Île-de-France.
 
@@ -115,6 +115,26 @@ Comment démarrer
 4. ### Démarrage
 
     Un interlocuteur dédié, un planning tenu, un compte rendu à chaque intervention.
+
+Questions fréquentes
+
+## Partenariat : vos questions.
+
+### Qu’est-ce qu’un contrat cadre multi-sites ?
+
+C’est un accord qui fixe des conditions communes pour tous vos sites, avec des tarifs dégressifs et un interlocuteur unique pour les demandes, les devis et le suivi.
+
+### Quelles assurances et habilitations avez-vous ?
+
+GROUPE ATC dispose d’une assurance décennale, d’une responsabilité civile professionnelle et d’habilitations électriques. Les attestations sont communiquées sur demande.
+
+### Quels types de sites prenez-vous en charge ?
+
+Enseignes, galeries commerciales, collectivités, bureaux et immeubles gérés, à Paris et dans toute l’Île-de-France.
+
+### Comment démarrer un partenariat ?
+
+Par une prise de contact, puis une visite de vos sites. Vous recevez ensuite un devis gratuit et, si besoin, un contrat cadre adapté à votre parc.
 
 Parlons de vos sites
 

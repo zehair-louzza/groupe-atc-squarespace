@@ -1,8 +1,8 @@
 Maintenance multitechnique
 
-# Entretenir aujourd’hui. Préparer la suite.
+# Maintenance multitechnique en Île-de-France.
 
-Des visites planifiées, un périmètre écrit et un suivi des actions. Une proposition à adapter aux équipements et à l’usage de votre site.
+Entretenir aujourd’hui, préparer la suite. Des visites planifiées, un périmètre écrit et un suivi des actions. Une proposition à adapter aux équipements et à l’usage de votre site.
 
 Trois rythmes de suivi
 

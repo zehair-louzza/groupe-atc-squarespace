@@ -6,6 +6,7 @@
 import { readFileSync } from 'node:fs';
 import TurndownService from 'turndown';
 import { DEPARTEMENTS } from './seo.mjs';
+import { tradePage } from './trades-content.mjs';
 const json = p => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'));
 const services = json('../data/services.json');
 const legal = json('../data/legal.json');
@@ -19,6 +20,10 @@ const turndown = new TurndownService({ headingStyle: 'atx', bulletListMarker: '-
 const DROPPED = new Set(['SCRIPT', 'STYLE', 'SVG', 'FORM', 'BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'LABEL', 'IMG', 'FIGCAPTION']);
 turndown.addRule('masque', { filter: n => DROPPED.has(n.nodeName.toUpperCase()) || n.hasAttribute('hidden') || n.hasAttribute('data-idf-map') || n.getAttribute('aria-hidden') === 'true', replacement: () => '' });
 turndown.addRule('question', { filter: 'summary', replacement: t => `\n\n### ${t.trim()}\n\n` });
+// Tableau « prestation / en pratique » : une puce par ligne, l'en-tête n'apporte rien hors du tableau.
+turndown.addRule('entete', { filter: 'thead', replacement: () => '' });
+turndown.addRule('ligne', { filter: 'tr', replacement: t => `\n- ${t.trim()}` });
+turndown.addRule('cellule', { filter: ['th', 'td'], replacement: (t, n) => n.nodeName === 'TH' ? `**${t.trim()}** : ` : t.trim() });
 turndown.addRule('terme', { filter: 'dt', replacement: t => `\n- **${t.trim()}** : ` });
 turndown.addRule('valeur', { filter: 'dd', replacement: t => `${t.trim()}\n` });
 // Un lien qui enveloppe une carte (titres, paragraphes) doit tenir sur une seule ligne.
@@ -68,7 +73,7 @@ export function mcpData(config) {
       engagements: config.keyCommitments.map(k => `${k.value} ${k.label}`), ficheOfficielle: legal.sources.official, mentionsLegales: `${base}/mentions-legales.html`,
     },
     services: {
-      metiers: services.families.map(f => ({ metier: f.title, prestations: f.items, ...(f.note ? { note: f.note } : {}), url: `${base}/metiers.html#${f.id}` })),
+      metiers: services.families.map(f => ({ metier: f.title, prestations: f.items, ...(f.note ? { note: f.note } : {}), url: `${base}/${tradePage(f.id).file}` })),
       formulesMaintenance: config.plans.map(p => ({ nom: p.name, visitesParAn: p.frequency, heuresParVisite: p.hoursPerVisit, pour: p.audience })),
       noteMaintenance: 'Propositions adaptées après audit ; seuls le devis et les conditions signées engagent.',
     },

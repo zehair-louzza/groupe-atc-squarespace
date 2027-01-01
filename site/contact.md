@@ -1,8 +1,8 @@
 Contact & demande de devis
 
-# Parlons de votre besoin.
+# Demandez votre devis en Île-de-France.
 
-Un dépannage, des travaux ou une proposition d’entretien ? Quelques informations pour commencer.
+Parlons de votre besoin. Un dépannage, des travaux ou une proposition d’entretien ? Quelques informations pour commencer.
 
 Nous joindre
 
@@ -19,6 +19,22 @@ Nous joindre
 Devis transmis en moins de 48 h.
 
 [Professionnels : découvrir notre offre de partenariat](https://anelecgroupe.com/partenariat.html)
+
+Questions fréquentes
+
+## Avant d’envoyer votre demande.
+
+### Quelles informations donner pour obtenir un devis ?
+
+Le métier concerné, la commune, une description du problème ou du projet et vos coordonnées. Les professionnels indiquent aussi le nom de l’entreprise et le SIRET.
+
+### Le devis est-il payant ?
+
+Non, le devis est gratuit et transmis en moins de 48 h.
+
+### Que faire en cas d’urgence ?
+
+Cochez « Intervention urgente » dans le formulaire et appelez le 01 84 80 93 85. En cas de danger immédiat (odeur de gaz, fumée, risque électrique), appelez d’abord le 112.
 
 ---
 
