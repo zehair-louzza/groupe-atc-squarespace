@@ -26,6 +26,11 @@
 - [Informations légales et confidentialité](https://anelecgroupe.com/informations.html) : Identité de GROUPE ATC (SASU, SIREN 933 108 607), coordonnées, données du formulaire et conditions de la proposition de maintenance.
 - [Mentions légales](https://anelecgroupe.com/mentions-legales.html) : Mentions légales de GROUPE ATC (SASU, SIREN 933 108 607) : éditeur, directrice de la publication, hébergeur, médiation, données personnelles et cookies.
 
+## Accès pour agents
+
+- [Accueil en Markdown](https://anelecgroupe.com/index.md) : chaque page existe aussi en .md, ou avec l’en-tête Accept: text/markdown.
+- [Carte du serveur MCP](https://anelecgroupe.com/.well-known/mcp/server-card.json) : serveur en lecture seule sur https://anelecgroupe.com/mcp (prestations, zone, coordonnées, lien de devis prérempli).
+
 ## Identité légale
 
 - Dénomination : GROUPE ATC (Société par actions simplifiée unipersonnelle)
