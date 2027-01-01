@@ -72,3 +72,9 @@ test('Serveur MCP : protocole, outils et refus', async t => {
   assert.deepEqual(Object.fromEntries(link.searchParams), { besoin: 'Dépannage', metier: 'Électricité', urgence: 'oui' });
   assert.equal((await call('prepare_quote_link', { besoin: 'Travaux', formule: 'Suivi' })).isError, true);
 });
+
+test('Logo des données structurées : le fichier existe et il est versionné', () => {
+  assert.ok(read('index.html').includes('/assets/logos/groupe-atc-logo-carre.png'));
+  fs.accessSync(new URL('../site/assets/logos/groupe-atc-logo-carre.png', import.meta.url));
+  assert.match(fs.readFileSync(new URL('../.gitignore', import.meta.url), 'utf8'), /^!site\/assets\/logos\/groupe-atc-logo-carre\.png$/m);
+});
