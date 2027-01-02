@@ -10,7 +10,7 @@
     {"id": "electricite", "title": "Électricité", "formValue": "Électricité", "photos": [], "items": ["Dépannage électrique", "Installation électrique", "Tableau électrique", "Levée de réserves"]},
     {"id": "serrurerie", "title": "Serrurerie", "formValue": "Serrurerie", "photos": [], "items": ["Ouverture de porte", "Remplacement de serrure", "Mise en sécurité"]},
     {"id": "renovation", "title": "Rénovation intérieure", "formValue": "Rénovation intérieure", "photos": [], "items": ["Peinture", "Plaques de plâtre (placo)", "Carrelage", "Petits travaux de bricolage"]},
-    {"id": "maconnerie", "title": "Maçonnerie", "formValue": "Maçonnerie", "photos": [], "items": ["Travaux de maçonnerie"], "note": "Périmètre défini après étude de votre besoin."},
-    {"id": "menuiserie", "title": "Menuiserie", "formValue": "Menuiserie", "photos": [], "items": ["Travaux de menuiserie"], "note": "Périmètre défini après étude de votre besoin."}
+    {"id": "maconnerie", "title": "Maçonnerie", "formValue": "Maçonnerie", "photos": [], "items": ["Murs et cloisons non porteurs", "Ouvertures et rebouchages", "Enduits et fissures", "Chapes et ragréages", "Petites reprises de maçonnerie"], "note": "Périmètre défini après étude de votre besoin."},
+    {"id": "menuiserie", "title": "Menuiserie", "formValue": "Menuiserie", "photos": [], "items": ["Portes intérieures", "Fenêtres et portes-fenêtres", "Parquets et plinthes", "Placards et rangements", "Réparations et réglages"], "note": "Périmètre défini après étude de votre besoin."}
   ]
 }

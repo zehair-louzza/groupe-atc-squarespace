@@ -63,7 +63,7 @@ function organization(config, base) {
     knowsLanguage: 'fr',
     knowsAbout: ['Maintenance multitechnique', 'Travaux tous corps d’état (TCE)', 'Dépannage', ...services.families.map(f => f.title)],
     contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', telephone: config.phone, email: config.email, areaServed: 'FR-IDF', availableLanguage: 'French' }],
-    sameAs: [legal.sources.official, legal.sources.registryAggregator, config.googleProfile],
+    sameAs: [legal.sources.official, legal.sources.registryAggregator, config.googleProfile, config.linkedinProfile],
     hasMap: config.googleProfile,
     hasOfferCatalog: {
       '@type': 'OfferCatalog', name: 'Prestations GROUPE ATC',
@@ -185,5 +185,6 @@ ${pages.map(p => `- [${p.title}](${p.file === 'index.html' ? `${base}/` : `${bas
 - SIREN : ${legal.sirenDisplay} · SIRET du siège : ${legal.headquartersSiretDisplay} · TVA : ${legal.vatNumber}
 - Fiche officielle : ${legal.sources.official}
 - Fiche Google : ${config.googleProfile}
+- LinkedIn : ${config.linkedinProfile}
 `;
 }

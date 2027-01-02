@@ -87,7 +87,7 @@ test('les six métiers et leurs emplacements photo sont complets dans la page au
   const data=JSON.parse(fs.readFileSync(new URL('../data/services.json',import.meta.url),'utf8'));
   const html=fs.readFileSync(new URL('../site/metiers.html',import.meta.url),'utf8');
   assert.equal(data.families.length,6);
-  assert.equal(data.families.reduce((n,f)=>n+f.items.length,0),17);
+  assert.equal(data.families.reduce((n,f)=>n+f.items.length,0),25);
   for(const f of data.families){
     assert.ok(html.includes(`id="${f.id}"`));
     assert.ok(html.includes(`visuels/metier-${f.id}.webp`));
@@ -155,6 +155,7 @@ test('SEO : données structurées, B2B/B2C, robots et llms.txt', async () => {
     const g=JSON.parse(m[1])['@graph'];
     assert.ok(g.some(n=>['LocalBusiness','HomeAndConstructionBusiness'].every(t=>[].concat(n['@type']).includes(t))));
     assert.ok(h.includes('href="/about"'));
+    assert.ok(g.some(n=>n.sameAs?.includes(config.linkedinProfile)));
     assert.ok(g.some(n=>n.sameAs?.includes(config.googleProfile)&&n.hasMap===config.googleProfile));
     assert.ok(!JSON.stringify(g).match(/aggregateRating|review|priceRange|openingHours/),'aucune donnée inventée');
     const title=h.match(/<title>(.*?)<\/title>/)[1];assert.ok(title.length<=70,f+' titre trop long');

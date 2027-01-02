@@ -81,13 +81,19 @@ export const TRADE_PAGES = [
   {
     id: 'maconnerie', file: 'maconnerie.html', name: 'Maçonnerie',
     title: 'Travaux de maçonnerie à Paris et en Île-de-France',
-    description: 'Travaux de maçonnerie à Paris et en Île-de-France pour professionnels et particuliers. Périmètre défini après étude de votre besoin, devis écrit.',
+    description: 'Maçonnerie à Paris et en Île-de-France : murs et cloisons non porteurs, ouvertures, enduits, fissures, chapes et ragréages. Devis écrit après étude.',
     h1: 'Maçonnerie à Paris<br>et en Île-de-France.',
-    lead: 'Chaque demande de maçonnerie est étudiée avant d’être chiffrée : le périmètre dépend du support, de l’accès et de la structure du bâtiment.',
-    items: { 'Travaux de maçonnerie': 'Décrivez l’ouvrage concerné et le résultat attendu. Nous vous indiquons si la demande entre dans notre périmètre, puis nous établissons une proposition écrite.' },
+    lead: 'Cloison à monter ou à déposer, fissure à reprendre, sol à remettre à niveau : chaque demande est étudiée selon le support, l’accès et la structure du bâtiment.',
+    items: {
+      'Murs et cloisons non porteurs': 'Montage ou dépose de cloisons en briques, en blocs ou en carreaux de plâtre.',
+      'Ouvertures et rebouchages': 'Création, agrandissement ou rebouchage d’une ouverture dans une paroi non porteuse.',
+      'Enduits et fissures': 'Reprise d’enduits et de fissures superficielles. Une fissure qui évolue demande d’abord l’avis d’un professionnel de la structure.',
+      'Chapes et ragréages': 'Mise à niveau du sol avant la pose d’un carrelage, d’un parquet ou d’un autre revêtement.',
+      'Petites reprises de maçonnerie': 'Seuils, appuis, scellements et réparations localisées.',
+    },
     prepare: ['L’ouvrage concerné et ce que vous souhaitez obtenir', 'Des photos d’ensemble et de détail', 'Les plans ou études déjà disponibles', 'L’accord de la copropriété, s’il est nécessaire'],
     faq: [
-      ['Pouvez-vous ouvrir ou supprimer un mur ?', 'Une telle demande est d’abord étudiée. Si le mur est porteur, une étude de structure par un professionnel qualifié et, en copropriété, un accord préalable sont à prévoir avant tous travaux.'],
+      ['Pouvez-vous ouvrir ou supprimer un mur ?', 'Oui pour une paroi non porteuse, après étude sur place. Si le mur est porteur, une étude de structure par un professionnel qualifié et, en copropriété, un accord préalable sont à prévoir avant tous travaux.'],
       ['Combien coûtent des travaux de maçonnerie ?', 'Le prix dépend du support, des dimensions, de l’accès et de l’évacuation des gravats. Il est fixé par un devis écrit, après étude de votre besoin.'],
     ],
     related: ['renovation', 'menuiserie'],
@@ -95,10 +101,16 @@ export const TRADE_PAGES = [
   {
     id: 'menuiserie', file: 'menuiserie.html', name: 'Menuiserie',
     title: 'Travaux de menuiserie à Paris et en Île-de-France',
-    description: 'Travaux de menuiserie à Paris et en Île-de-France pour professionnels et particuliers. Périmètre défini après étude de votre besoin, devis écrit.',
+    description: 'Menuiserie à Paris et en Île-de-France : portes, fenêtres, parquets, plinthes, placards, réparations et réglages. Devis écrit après étude du besoin.',
     h1: 'Menuiserie à Paris<br>et en Île-de-France.',
-    lead: 'Chaque demande de menuiserie est étudiée avant d’être chiffrée : les dimensions, le matériau et l’état de l’existant déterminent la proposition.',
-    items: { 'Travaux de menuiserie': 'Décrivez l’élément à réparer, à remplacer ou à poser. Nous vous indiquons si la demande entre dans notre périmètre, puis nous établissons une proposition écrite.' },
+    lead: 'Porte qui frotte, fenêtre à remplacer, parquet ou placard à poser : les dimensions, le matériau et l’état de l’existant déterminent la proposition.',
+    items: {
+      'Portes intérieures': 'Pose ou remplacement de portes, de blocs-portes et de leur quincaillerie.',
+      'Fenêtres et portes-fenêtres': 'Pose ou remplacement après prise de mesures. En copropriété, l’aspect extérieur est souvent réglementé.',
+      'Parquets et plinthes': 'Pose, remplacement de lames abîmées et finitions en périphérie.',
+      'Placards et rangements': 'Aménagement de placards, d’étagères et de rangements adaptés à la pièce.',
+      'Réparations et réglages': 'Porte qui frotte, fenêtre qui ferme mal, poignée ou charnière à remplacer.',
+    },
     prepare: ['L’élément concerné et le problème constaté', 'Les dimensions approximatives', 'Des photos d’ensemble et de détail', 'Les règles de l’immeuble, si l’élément est visible de l’extérieur'],
     faq: [
       ['Vaut-il mieux réparer ou remplacer ?', 'Cela dépend de l’état de l’élément et de son usage. Après étude, nous vous indiquons ce qui est réparable et ce qu’il est préférable de remplacer, avec un devis écrit.'],
