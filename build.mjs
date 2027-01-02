@@ -7,6 +7,7 @@
 import { robotsTxt, sitemapXml, llmsTxt } from './src/seo.mjs';
 import { TRADE_PAGES } from './src/trades-content.mjs';
 import { pageMarkdown, mdFile, mcpData, serverCard, webmcpJs } from './src/agents.mjs';
+import { iconesCss } from './src/icones/gestes.mjs';
 import fs from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -150,6 +151,7 @@ export async function build({ assets = false } = {}) {
   await fs.writeFile(new URL('.htaccess', site), htaccess(config));
   await fs.writeFile(new URL('robots.txt', site), robotsTxt(config));
   await fs.writeFile(new URL('llms.txt', site), llmsTxt(config, pages));
+  await fs.writeFile(new URL('icones.css', site), iconesCss());
   await fs.writeFile(new URL('webmcp.js', site), webmcpJs(config));
   await fs.writeFile(new URL('api/mcp-data.json', site), JSON.stringify(mcpData(config), null, 2) + '\n');
   await fs.mkdir(new URL('.well-known/mcp/', site), { recursive: true });

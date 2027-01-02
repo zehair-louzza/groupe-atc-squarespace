@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { houseIcon } from '../src/templates.mjs';
 import { TRADE_DRAWINGS } from '../src/icones/metiers.mjs';
+import { GESTES, ETATS, iconesCss } from '../src/icones/gestes.mjs';
 const services = JSON.parse(readFileSync(new URL('../data/services.json', import.meta.url), 'utf8'));
 const page = name => readFileSync(new URL(`../site/${name}.html`, import.meta.url), 'utf8');
 
@@ -30,17 +31,34 @@ test('les dégradés des icônes ont un identifiant unique sur chaque page', () 
 });
 
 test('le relief est réservé aux grandes icônes', () => {
-  assert.match(houseIcon('plomberie', 200), /<use href="#hi\d+s"/);
-  assert.match(houseIcon('briefcase', 68), /<use href="#hi\d+s"/);
-  assert.doesNotMatch(houseIcon('plomberie', 44), /<use|radialGradient/);
+  assert.match(houseIcon('plomberie', 200), /radialGradient/);
+  assert.match(houseIcon('briefcase', 68), /radialGradient/);
+  assert.doesNotMatch(houseIcon('plomberie', 44), /radialGradient id="hi\d+d/);
 });
 
-test('les icônes animées respectent la préférence « moins d’animations » et s’arrêtent seules', () => {
-  const css = readFileSync(new URL('../site/theme.css', import.meta.url), 'utf8');
-  const moves = Object.values(TRADE_DRAWINGS).flatMap(d => [d.accentMove, ...d.tool.map(t => t.move)]).filter(Boolean);
-  for (const move of [...moves, 'lumiere', 'objet']) assert.match(css, new RegExp(`@keyframes m-${move}\\{`));
-  for (const d of Object.values(TRADE_DRAWINGS)) assert.ok(d.accentMove || d.tool.some(t => t.move));
-  assert.match(css, /prefers-reduced-motion:no-preference\)\{\n:is\(\.house-icon\.is-playing/);
-  assert.doesNotMatch(css.slice(css.indexOf('Icônes animées')), /infinite/);
-  assert.match(page('plomberie'), /icones\.js\?v=1/);
+test('chaque métier joue son propre geste, chaque piste vise une pièce du dessin', () => {
+  for (const name of Object.keys(TRADE_DRAWINGS)) {
+    const svg = houseIcon(name, 64), g = GESTES[name];
+    assert.ok(g.dureeEntree <= 800 && g.duree <= 1600, name);
+    for (const [piece] of [...g.geste, ...g.entree]) assert.match(svg, new RegExp(`class="p-${piece}"`), `${name} ${piece}`);
+  }
+  for (const [piece] of GESTES.objet.geste) assert.match(houseIcon('hard-hat', 64), new RegExp(`class="p-${piece}"`));
+});
+
+test('les animations respectent « moins d’animations », s’arrêtent seules et n’animent que transform et opacity', () => {
+  const css = iconesCss();
+  assert.equal(css, readFileSync(new URL('../site/icones.css', import.meta.url), 'utf8'));
+  assert.doesNotMatch(css.slice(0, css.indexOf('@media')), /animation:/);
+  assert.match(css, /prefers-reduced-motion:no-preference/);
+  assert.doesNotMatch(css, /infinite/);
+  for (const e of Object.values(ETATS)) assert.ok(e.duree * (e.cycles ?? 1) < 5000);
+  const images = css.slice(css.indexOf('@keyframes'));
+  assert.deepEqual([...new Set([...images.matchAll(/[{;]([a-z-]+):/g)].map(m => m[1]))].sort(), ['animation-timing-function', 'opacity', 'transform']);
+  assert.match(page('plomberie'), /icones\.css\?v=1.*icones\.js\?v=2/);
+});
+
+test('le formulaire montre l’envoi, la réussite et l’échec, toujours avec un texte', () => {
+  const html = page('contact');
+  for (const state of ['loading', 'success', 'error']) assert.match(html, new RegExp(`data-state="${state}"`));
+  assert.match(html, /id="request-sent"[^>]*><svg[\s\S]*?<\/svg><p class="eyebrow">Demande envoyée/);
 });
