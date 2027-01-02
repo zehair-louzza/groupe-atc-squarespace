@@ -177,3 +177,28 @@ input:focus,select:focus,textarea:focus{border-color:var(--g);box-shadow:0 0 0 4
 .atc-trades{grid-auto-rows:1fr}
 .atc-trades li{display:flex}
 .atc-trade{align-content:start}
+
+/* Icônes de la marque : maison aux trois couleurs du logo, outil à l'intérieur */
+.tool-icon,.house-icon{flex:none;display:block}
+.house-icon{--glint:.62;--glint-2:.76}
+:is(.step-icon,.atc-icon) .house-icon{--glint:.86;--glint-2:.94}
+.value-icon,.step-icon{width:auto;height:auto;border-radius:0;background:none}
+.step-icon,.atc-icon{--tool:#fff}
+.clientele-card .value-icon{align-self:flex-start}
+.atc-hero .key-commitments .tool-icon{color:#fff}
+.atc-icon{position:absolute;top:.5rem;right:.8rem}
+@media (max-width:760px){.atc-icon{top:.45rem;right:.5rem}.atc-icon .house-icon{width:36px;height:36px}.atc-name{font-size:.97rem}}
+@media (max-width:370px){.atc-name{font-size:.88rem}}
+.service-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-2)}
+.service-card-top .eyebrow{margin:0}
+.page-intro .intro-icon{position:absolute;right:clamp(1.5rem,5vw,4.5rem);top:50%;transform:translateY(-50%);z-index:1}
+@media (max-width:1180px){.page-intro .intro-icon{position:static;display:block;transform:none;margin-bottom:var(--space-4)}.intro-icon .house-icon{width:88px;height:88px}}
+.check-text strong .tool-icon{display:inline-block;color:var(--accent-text);vertical-align:-.28em;margin-right:.15rem}
+/* Page Contact : le bouton « Votre projet » garde son texte blanc */
+.site-header nav a.nav-contact[aria-current="page"],.site-header nav a.nav-contact.is-current{color:#fff}
+
+/* États du formulaire : la maison suit le texte « Envoi en cours… », la coche ou l'alerte ouvre le message */
+.send-state{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:.7rem}
+.send-state p{margin:0}
+#send-status:empty+.house-icon{display:none}
+:is(#request-sent,#request-summary)>.house-icon{margin:0 0 var(--space-2) -7px}

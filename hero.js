@@ -40,6 +40,8 @@
       const bar = t.querySelector('i');
       bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
     });
+    const icon = tabs[current].querySelector('.house-icon');
+    if (icon) window.IconMotion?.play(icon);
     prepare((current + 1) % slides.length);
     clearTimeout(timer);
     if (!paused) timer = setTimeout(() => show(current + 1), DURATION);
