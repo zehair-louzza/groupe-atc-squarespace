@@ -55,7 +55,7 @@ Najoua Boughrara, présidente, représentante légale de GROUPE ATC. Contact : [
 
 Le site est hébergé par :
 
-**HOSTINGER INTERNATIONAL LIMITED** Société de droit chypriote, immatriculée sous le numéro HE 301365 61 Lordou Vironos Street, Lumiel Building, 4e étage, 6023 Larnaca, Chypre Site : [www.hostinger.fr](https://www.hostinger.fr)
+**HOSTINGER INTERNATIONAL LIMITED** Société de droit chypriote, immatriculée sous le numéro HE 301365 61 Lordou Vironos Street, Lumiel Building, 4e étage, 6023 Larnaca, Chypre Téléphone : [+370 645 03378](tel:+37064503378) Courriel : [hostinger@hostinger.com](mailto:hostinger@hostinger.com) Site : [www.hostinger.fr](https://www.hostinger.fr)
 
 ## Activité et assurances
 
@@ -106,7 +106,7 @@ Les photographies présentées sont des visuels d’illustration ; elles ne repr
 
 Le présent site et ses mentions légales sont soumis au droit français. Voir aussi la page [Informations de l’entreprise](https://anelecgroupe.com/informations.html).
 
-Mise à jour : 2 novembre 2026.
+Mise à jour : 2 janvier 2027.
 
 ---
 
