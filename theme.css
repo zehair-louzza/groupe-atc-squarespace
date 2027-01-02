@@ -173,3 +173,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--g);box-shadow:0 0 0 4
 .idf-map .dept-paris{fill:rgba(0,192,96,.35)}
 .idf-map .hq-pulse{fill:rgba(0,192,96,.35)}
 .idf-map .dept-code{fill:rgba(246,243,234,.6)}
+/* Cadres des six métiers : même hauteur quel que soit le nombre de lignes de texte */
+.atc-trades{grid-auto-rows:1fr}
+.atc-trades li{display:flex}
+.atc-trade{align-content:start}
