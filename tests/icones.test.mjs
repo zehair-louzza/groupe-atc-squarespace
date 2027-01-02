@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { houseIcon } from '../src/templates.mjs';
 import { TRADE_DRAWINGS } from '../src/icones/metiers.mjs';
 import { GESTES, ETATS, iconesCss } from '../src/icones/gestes.mjs';
@@ -54,11 +54,18 @@ test('les animations respectent « moins d’animations », s’arrêtent seules
   for (const e of Object.values(ETATS)) assert.ok(e.duree * (e.cycles ?? 1) < 5000);
   const images = css.slice(css.indexOf('@keyframes'));
   assert.deepEqual([...new Set([...images.matchAll(/[{;]([a-z-]+):/g)].map(m => m[1]))].sort(), ['animation-timing-function', 'opacity', 'transform']);
-  assert.match(page('plomberie'), /icones\.css\?v=1.*icones\.js\?v=2/);
+  assert.match(page('plomberie'), /icones\.css\?v=1.*icones\.js\?v=3/);
 });
 
 test('le formulaire montre l’envoi, la réussite et l’échec, toujours avec un texte', () => {
   const html = page('contact');
   for (const state of ['loading', 'success', 'error']) assert.match(html, new RegExp(`data-state="${state}"`));
   assert.match(html, /id="request-sent"[^>]*><svg[\s\S]*?<\/svg><p class="eyebrow">Demande envoyée/);
+});
+
+test('chaque page aux icônes animées peut les mettre en pause', () => {
+  for (const file of readdirSync(new URL('../site/', import.meta.url)).filter(f => f.endsWith('.html'))) {
+    const html = page(file.slice(0, -5));
+    if (/data-duree/.test(html)) assert.match(html, /class="(motion-pause|atc-pause)"/, file);
+  }
 });
