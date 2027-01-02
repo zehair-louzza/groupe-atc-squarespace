@@ -225,7 +225,11 @@
       {
         "metier": "Maçonnerie",
         "prestations": [
-          "Travaux de maçonnerie"
+          "Murs et cloisons non porteurs",
+          "Ouvertures et rebouchages",
+          "Enduits et fissures",
+          "Chapes et ragréages",
+          "Petites reprises de maçonnerie"
         ],
         "note": "Périmètre défini après étude de votre besoin.",
         "url": "https://anelecgroupe.com/maconnerie.html"
@@ -233,7 +237,11 @@
       {
         "metier": "Menuiserie",
         "prestations": [
-          "Travaux de menuiserie"
+          "Portes intérieures",
+          "Fenêtres et portes-fenêtres",
+          "Parquets et plinthes",
+          "Placards et rangements",
+          "Réparations et réglages"
         ],
         "note": "Périmètre défini après étude de votre besoin.",
         "url": "https://anelecgroupe.com/menuiserie.html"

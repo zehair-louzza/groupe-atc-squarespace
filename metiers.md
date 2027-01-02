@@ -41,7 +41,11 @@ Chaque métier, un périmètre précis. Des interventions ciblées et des travau
 
 ## Maçonnerie
 
-- Travaux de maçonnerie
+- Murs et cloisons non porteurs
+- Ouvertures et rebouchages
+- Enduits et fissures
+- Chapes et ragréages
+- Petites reprises de maçonnerie
 
 Périmètre défini après étude de votre besoin.
 
@@ -49,7 +53,11 @@ Périmètre défini après étude de votre besoin.
 
 ## Menuiserie
 
-- Travaux de menuiserie
+- Portes intérieures
+- Fenêtres et portes-fenêtres
+- Parquets et plinthes
+- Placards et rangements
+- Réparations et réglages
 
 Périmètre défini après étude de votre besoin.
 

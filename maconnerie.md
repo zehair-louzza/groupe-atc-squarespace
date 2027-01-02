@@ -2,15 +2,19 @@ Nos métiers · Maçonnerie
 
 # Maçonnerie à Paris et en Île-de-France.
 
-Chaque demande de maçonnerie est étudiée avant d’être chiffrée : le périmètre dépend du support, de l’accès et de la structure du bâtiment.
+Cloison à monter ou à déposer, fissure à reprendre, sol à remettre à niveau : chaque demande est étudiée selon le support, l’accès et la structure du bâtiment.
 
 [Demander un devis](https://anelecgroupe.com/contact.html?besoin=Travaux&metier=Ma%C3%A7onnerie) [01 84 80 93 85](tel:+33184809385)
 
 Nos prestations
 
-## Une demande étudiée au cas par cas.
+## Ce que nous prenons en charge.
 
-- **Travaux de maçonnerie** : Décrivez l’ouvrage concerné et le résultat attendu. Nous vous indiquons si la demande entre dans notre périmètre, puis nous établissons une proposition écrite.
+- **Murs et cloisons non porteurs** : Montage ou dépose de cloisons en briques, en blocs ou en carreaux de plâtre.
+- **Ouvertures et rebouchages** : Création, agrandissement ou rebouchage d’une ouverture dans une paroi non porteuse.
+- **Enduits et fissures** : Reprise d’enduits et de fissures superficielles. Une fissure qui évolue demande d’abord l’avis d’un professionnel de la structure.
+- **Chapes et ragréages** : Mise à niveau du sol avant la pose d’un carrelage, d’un parquet ou d’un autre revêtement.
+- **Petites reprises de maçonnerie** : Seuils, appuis, scellements et réparations localisées.
 
 Périmètre défini après étude de votre besoin.
 
@@ -42,7 +46,7 @@ Questions fréquentes
 
 ### Pouvez-vous ouvrir ou supprimer un mur ?
 
-Une telle demande est d’abord étudiée. Si le mur est porteur, une étude de structure par un professionnel qualifié et, en copropriété, un accord préalable sont à prévoir avant tous travaux.
+Oui pour une paroi non porteuse, après étude sur place. Si le mur est porteur, une étude de structure par un professionnel qualifié et, en copropriété, un accord préalable sont à prévoir avant tous travaux.
 
 ### Combien coûtent des travaux de maçonnerie ?
 

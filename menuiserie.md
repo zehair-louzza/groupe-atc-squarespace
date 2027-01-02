@@ -2,15 +2,19 @@ Nos métiers · Menuiserie
 
 # Menuiserie à Paris et en Île-de-France.
 
-Chaque demande de menuiserie est étudiée avant d’être chiffrée : les dimensions, le matériau et l’état de l’existant déterminent la proposition.
+Porte qui frotte, fenêtre à remplacer, parquet ou placard à poser : les dimensions, le matériau et l’état de l’existant déterminent la proposition.
 
 [Demander un devis](https://anelecgroupe.com/contact.html?besoin=Travaux&metier=Menuiserie) [01 84 80 93 85](tel:+33184809385)
 
 Nos prestations
 
-## Une demande étudiée au cas par cas.
+## Ce que nous prenons en charge.
 
-- **Travaux de menuiserie** : Décrivez l’élément à réparer, à remplacer ou à poser. Nous vous indiquons si la demande entre dans notre périmètre, puis nous établissons une proposition écrite.
+- **Portes intérieures** : Pose ou remplacement de portes, de blocs-portes et de leur quincaillerie.
+- **Fenêtres et portes-fenêtres** : Pose ou remplacement après prise de mesures. En copropriété, l’aspect extérieur est souvent réglementé.
+- **Parquets et plinthes** : Pose, remplacement de lames abîmées et finitions en périphérie.
+- **Placards et rangements** : Aménagement de placards, d’étagères et de rangements adaptés à la pièce.
+- **Réparations et réglages** : Porte qui frotte, fenêtre qui ferme mal, poignée ou charnière à remplacer.
 
 Périmètre défini après étude de votre besoin.
 
