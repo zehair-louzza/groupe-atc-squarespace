@@ -13,7 +13,6 @@ let count = 0;
 
 const stop = (offset, color, opacity) => `<stop offset="${offset}" stop-color="${color}" stop-opacity="${opacity}"/>`;
 const dome = (id, shade, strength) => `<radialGradient id="${id}" cx=".3" cy=".2" r=".95">${stop(0, '#fff', .32)}${stop(.45, '#fff', 0)}${stop(.5, shade, 0)}${stop(1, shade, strength)}</radialGradient>`;
-const volume = (id, key, width, extra = '') => `fill="url(#${id}${key})" stroke="url(#${id}b)" stroke-width="${width}"${extra}`;
 
 export const houseIcon = (name, size, glyph) => {
   const art = TRADE_DRAWINGS[name];
@@ -36,16 +35,19 @@ export const houseIcon = (name, size, glyph) => {
     ? WALLS.map(([k, d]) => `<path stroke="${SHADES[k]}" d="${d}"/>`).join('') + `<g stroke-width="2.7" transform="translate(-.2 -.35)">${strokes}</g><path stroke="#fff" stroke-width=".7" stroke-opacity=".28" transform="translate(-.5 -.9)" d="${WALLS.map(w => w[1]).join('')}"/>`
     : `${strokes}<path stroke="#fff" stroke-width=".9" stroke-opacity=".9" d="M33.5 21 46.8 9.7"/>`;
   const house = `<g fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">${walls}</g>`;
-  // Un mur est plat : ses briques ne reçoivent que la moitié du galbe
-  const half = name === 'maconnerie' ? ' opacity=".5"' : '';
-  const split = half ? art.tool.indexOf('<rect') : art?.tool.length;
-  const reuse = (key, width, extra) => `<use href="#${id}${key}" ${volume(id, 'd', width, extra)}/>`;
-  const shape = (source, width) => relief
-    ? `<g id="${id}s">${source.slice(0, split)}</g>${half ? `<g id="${id}w">${source.slice(split)}</g>` : ''}</g>${reuse('s', width)}${half ? reuse('w', width, half) : ''}`
-    : `${source}</g>`;
+  const moving = (move, content) => move ? `<g class="m-${move}">${content}</g>` : content;
+  // Chaque pièce porte son galbe avec elle, pour pouvoir bouger sans se décaler
+  const piece = ({ art: source, move, flat, lit }, i, width) => {
+    const key = `${id}${'swx'[i]}`;
+    return moving(move, `<g fill="url(#${id}t)"><g${relief ? ` id="${key}"` : ''}>${source}</g></g>`
+      + (relief ? `<use href="#${key}" fill="url(#${id}d)" stroke="url(#${id}b)" stroke-width="${width}"${flat ? ' opacity=".5"' : ''}/>` : '')
+      + (lit ? `<g class="m-lumiere" opacity="0">${source.replace('<path ', '<path fill="#FFC81E" ')}</g>` : ''));
+  };
   const accent = attributes => art.accent.replace(/<(path|rect) /, `<$1 ${attributes} `);
+  // Un mur est plat : ses briques ne reçoivent que la moitié du galbe
+  const half = art?.tool.some(part => part.flat) ? ' opacity=".5"' : '';
   const drawing = art
-    ? `<g transform="translate(48 56) scale(.95) translate(-48 -55.500)"><g fill="url(#${id}t)">${shape(art.tool, .7)}${accent(`fill="url(#${id}a)"`)}${relief ? accent(volume(id, 'e', .7, half)) : ''}</g>`
-    : `<g transform="translate(${dx} ${dy}) scale(${scale})"><g fill="url(#${id}t)">${shape(glyph, 3.6)}</g>`;
+    ? `<g transform="translate(48 56) scale(.95) translate(-48 -55.500)">${art.tool.map((part, n) => piece(part, n, .7)).join('')}${moving(art.accentMove, accent(`fill="url(#${id}a)"`) + (relief ? accent(`fill="url(#${id}e)" stroke="url(#${id}b)" stroke-width=".7"${half}`) : ''))}</g>`
+    : `<g class="m-objet"><g transform="translate(${dx} ${dy}) scale(${scale})">${piece({ art: glyph }, 0, 3.6)}</g></g>`;
   return `<svg class="house-icon house-${name}" width="${size}" height="${size}" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><defs>${defs}</defs>${house}<g class="tool">${drawing}</g></svg>`;
 };
