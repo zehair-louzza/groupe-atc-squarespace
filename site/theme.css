@@ -178,18 +178,26 @@ input:focus,select:focus,textarea:focus{border-color:var(--g);box-shadow:0 0 0 4
 .atc-trades li{display:flex}
 .atc-trade{align-content:start}
 
-/* Icônes chantier : rouge de la charte ; sur fond sombre, trait blanc + aplat rouge, ou couleur du métier dans le bandeau */
-.tool-icon{flex:none;color:var(--tool-line,var(--accent-text))}
-.tool-icon .tone{fill:var(--tool-tone,#F6C9C4)}
-.value-icon{width:auto;height:auto;border-radius:0;background:none}
-.step-icon{width:auto;height:auto;border-radius:0;background:none;--tool-line:#fff;--tool-tone:var(--accent)}
-.atc-hero{--tool-line:#fff;--tool-tone:var(--accent)}
+/* Icônes de la marque : maison aux trois couleurs du logo, outil à l'intérieur */
+.tool-icon,.house-icon{flex:none;display:block}
+.house-icon{color:var(--tool,#232323)}
+.h-y{stroke:#FDD23C}.h-r{stroke:#FF5757}.h-g{stroke:#00BF63}
+.house-icon .acc{fill:var(--c,var(--accent))}
+.house-electricite{--c:#FDD23C}.house-plomberie{--c:#00BF63}.house-serrurerie{--c:#FF5757}.house-renovation{--c:#00BF63}.house-maconnerie{--c:#FF8A3D}.house-menuiserie{--c:#D9A066}
+.house-icon .tool{transition:transform .25s ease;transform-origin:50% 60%}
+@media (hover:hover){:is(.value-card,.step-card,.clientele-card,.service-card,.atc-trade):hover .house-icon .tool{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.house-icon .tool{transition:none}}
+.value-icon,.step-icon{width:auto;height:auto;border-radius:0;background:none}
+.step-icon,.atc-icon{--tool:#fff}
+.clientele-card .value-icon{align-self:flex-start}
 .atc-hero .key-commitments .tool-icon{color:#fff}
-.atc-icon{position:absolute;top:.75rem;right:.95rem;display:block;--tool-tone:color-mix(in srgb,var(--c) 55%,transparent)}
-.atc-icon svg{display:block}
+.atc-icon{position:absolute;top:.5rem;right:.8rem}
+@media (max-width:760px){.atc-icon{top:.45rem;right:.5rem}.atc-icon .house-icon{width:36px;height:36px}.atc-name{font-size:.97rem}}
+@media (max-width:370px){.atc-name{font-size:.88rem}}
 .service-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-2)}
 .service-card-top .eyebrow{margin:0}
-.check-text strong .tool-icon{vertical-align:-.28em;margin-right:.15rem}
-.clientele-card .value-icon{align-self:flex-start}
+.page-intro .intro-icon{position:absolute;right:clamp(1.5rem,5vw,4.5rem);top:50%;transform:translateY(-50%);z-index:1}
+@media (max-width:1180px){.page-intro .intro-icon{position:static;display:block;transform:none;margin-bottom:var(--space-4)}.intro-icon .house-icon{width:88px;height:88px}}
+.check-text strong .tool-icon{display:inline-block;color:var(--accent-text);vertical-align:-.28em;margin-right:.15rem}
 /* Page Contact : le bouton « Votre projet » garde son texte blanc */
 .site-header nav a.nav-contact[aria-current="page"],.site-header nav a.nav-contact.is-current{color:#fff}
