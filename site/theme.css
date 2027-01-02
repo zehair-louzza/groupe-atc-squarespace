@@ -177,3 +177,19 @@ input:focus,select:focus,textarea:focus{border-color:var(--g);box-shadow:0 0 0 4
 .atc-trades{grid-auto-rows:1fr}
 .atc-trades li{display:flex}
 .atc-trade{align-content:start}
+
+/* Icônes chantier : rouge de la charte ; sur fond sombre, trait blanc + aplat rouge, ou couleur du métier dans le bandeau */
+.tool-icon{flex:none;color:var(--tool-line,var(--accent-text))}
+.tool-icon .tone{fill:var(--tool-tone,#F6C9C4)}
+.value-icon{width:auto;height:auto;border-radius:0;background:none}
+.step-icon{width:auto;height:auto;border-radius:0;background:none;--tool-line:#fff;--tool-tone:var(--accent)}
+.atc-hero{--tool-line:#fff;--tool-tone:var(--accent)}
+.atc-hero .key-commitments .tool-icon{color:#fff}
+.atc-icon{position:absolute;top:.75rem;right:.95rem;display:block;--tool-tone:color-mix(in srgb,var(--c) 55%,transparent)}
+.atc-icon svg{display:block}
+.service-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-2)}
+.service-card-top .eyebrow{margin:0}
+.check-text strong .tool-icon{vertical-align:-.28em;margin-right:.15rem}
+.clientele-card .value-icon{align-self:flex-start}
+/* Page Contact : le bouton « Votre projet » garde son texte blanc */
+.site-header nav a.nav-contact[aria-current="page"],.site-header nav a.nav-contact.is-current{color:#fff}

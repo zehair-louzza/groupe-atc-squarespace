@@ -74,17 +74,17 @@
   },
   "keyCommitments": [
     {
-      "icon": "Siren",
+      "icon": "calendar-check",
       "value": "6j/7",
       "label": "urgences et astreinte"
     },
     {
-      "icon": "FileCheck",
+      "icon": "clock-countdown",
       "value": "< 48 h",
       "label": "pour recevoir votre devis"
     },
     {
-      "icon": "Wrench",
+      "icon": "toolbox",
       "value": "+1 200",
       "label": "interventions par an"
     }
