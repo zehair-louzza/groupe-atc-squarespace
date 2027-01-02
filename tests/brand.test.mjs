@@ -20,7 +20,9 @@ test('Current logo replaces the old visible logo and wordmarks',()=>{
   assert.equal((html.match(/class="brand-logo"/g)||[]).length,2);
   assert.equal(html.includes('src="./assets/anelec-original'),false);
   assert.equal(html.includes('Le même symbole.'),false);
-  assert.ok(html.includes('/assets/logos/anelec-groupe-logo.svg'));
+  // Le SVG d’origine (images + masques) s’affiche en rectangle noir dans Safari sur iPhone : utiliser l’image WebP.
+  assert.ok(html.includes('/assets/logos/anelec-groupe-logo.webp'));
+  assert.equal(html.includes('anelec-groupe-logo.svg'),false);
   assert.ok(information(config).includes('le logo ANELEC GROUPE, conservé tel que fourni'));
   assert.ok(information(config).includes('GROUPE ANELEC TECHNIQUE ET CONCEPTE'));
   assert.equal(information(config).includes('lettrage GROUPE ATC'),false);
