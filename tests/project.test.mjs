@@ -278,3 +278,10 @@ test('Accueil : une seule photo de bandeau dans le HTML, les autres après charg
   for(const m of later)fs.accessSync('site/'+m[1]);
   for(const m of h.matchAll(/srcset="([^"]+)"/g))for(const s of m[1].split(','))fs.accessSync('site'+s.trim().split(' ')[0]);
 });
+
+test('Mentions légales : hébergeur identifié avec adresse et téléphone',()=>{
+  const h=fs.readFileSync('site/mentions-legales.html','utf8'),host=JSON.parse(fs.readFileSync('data/legal.json','utf8')).host;
+  const block=h.slice(h.indexOf('id="hebergeur"'),h.indexOf('id="activite"'));
+  for(const v of [host.name,host.address,host.phoneDisplay,`tel:${host.phone}`])assert.ok(block.includes(v),v);
+  assert.match(host.phone,/^\+\d{8,15}$/);
+});

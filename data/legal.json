@@ -1,5 +1,6 @@
 {
   "verifiedOn": "2026-11-02",
+  "updatedOn": "2027-01-02",
   "registeredName": "GROUPE ATC",
   "formerRegisteredName": "ANELEC TECHNIQUE ET CONCEPT",
   "formerNameAsProvidedByUser": "ANELEC TECHNIQUE ET CONCEPTE",
@@ -75,6 +76,10 @@
     "registration": "HE 301365",
     "address": "61 Lordou Vironos Street, Lumiel Building, 4e étage, 6023 Larnaca, Chypre",
     "website": "https://www.hostinger.fr",
+    "phone": "+37064503378",
+    "phoneDisplay": "+370 645 03378",
+    "email": "hostinger@hostinger.com",
+    "phoneSource": "Registre RIPE NCC, fiche Hostinger International Limited (https://www.ripe.net/membership/member-support/list-of-members/cy/hosting/) ; même numéro sur https://www.hostinger.com/legal/registrar-information. Relevé le 2027-01-02.",
     "contact": "https://www.hostinger.fr/contacts",
     "source": "https://www.hostinger.com/fr/legal/termes-universels-de-contrat-de-service",
     "checkedOn": "2026-11-02",
