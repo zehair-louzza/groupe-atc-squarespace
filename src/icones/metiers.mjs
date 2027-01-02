@@ -1,15 +1,28 @@
-/* Dessins originaux GROUPE ATC, grille 96 × 96, à l'intérieur de la maison du logo. currentColor = outil, .acc = couleur du métier. */
+/* Dessins originaux GROUPE ATC, grille 96 × 96, à l'intérieur de la maison du logo.
+ * color : couleur du logo (j jaune, r rouge, v vert) ; glint : position du reflet sur l'outil ; accentGlint : sur la couleur. */
 export const TRADE_DRAWINGS = {
-  // Ampoule, éclair en filament
-  electricite: '<path fill="currentColor" d="M48 30a17 17 0 0 0-10 30.800c1.600 1.200 2.500 2.700 2.500 4.200h15c0-1.500.9-3 2.500-4.200A17 17 0 0 0 48 30Z"/><path fill="currentColor" d="M41 68h14v3.500H41zM43.500 74h9a4.500 4 0 0 1-9 0Z"/><path class="acc" d="M50.500 35 40.500 49h6.300l-1.800 10.500L55.500 45h-6.300z"/>',
+  // Ampoule, éclair détouré
+  electricite: { color: 'j', glint: 63,
+    tool: '<path fill-rule="evenodd" d="M48 25.5A18.5 18.5 0 0 0 35.8 57.9C39.2 60.9 40.7 63.4 41 66.5H55C55.3 63.4 56.8 60.9 60.2 57.9A18.5 18.5 0 0 0 48 25.5ZM53.0 32.8L50.3 31.6L38.8 48.3L40.0 50.7L45.1 50.7L42.8 61.2L45.5 62.4L57.2 45.6L56.0 43.2L50.8 43.2Z"/><rect x="41" y="68.8" width="14" height="3" rx="1.5"/><rect x="42" y="73.9" width="12" height="3" rx="1.5"/><path d="M44.5 79h7a3.5 2.5 0 0 1-7 0Z"/>',
+    accent: '<path d="M51.5 32.5 40 49.2H47L44.3 61.5 56 44.7H48.9Z"/>' },
   // Robinet et goutte
-  plomberie: '<path fill="currentColor" d="M32 33h20a3 3 0 0 1 0 6h-6.500v5H54a14 14 0 0 1 14 14v3H57v-2a4 4 0 0 0-4-4H30v4h-7V40h7v4h8.500v-5H32a3 3 0 0 1 0-6Z"/><path class="acc" d="M62.500 64.500c3.200 4.200 5 6.600 5 9a5 5 0 0 1-10 0c0-2.400 1.800-4.800 5-9Z"/>',
-  // Cadenas, entrée de clé
-  serrurerie: '<path fill="none" stroke="currentColor" stroke-width="6" d="M37.500 51v-8a10.500 10.500 0 0 1 21 0v8"/><rect x="29" y="49" width="38" height="27" rx="5" fill="currentColor"/><path class="acc" d="M48 54.500a4.800 4.800 0 0 1 2.500 8.900l1.300 7.100h-7.600l1.300-7.100a4.800 4.800 0 0 1 2.500-8.900Z"/>',
-  // Rouleau et bande de peinture fraîche
-  renovation: '<g transform="translate(4.500 7.500) scale(.9)"><path class="acc" d="M27 47h34v14a3 3 0 0 1-6 0v-3a2.500 2.500 0 0 0-5 0v10a3.500 3.500 0 0 1-7 0V58a2.500 2.500 0 0 0-5 0v2a5.500 5.500 0 0 1-11 0Z"/><rect x="24" y="33" width="40" height="15" rx="4" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round" d="M66 40h6v14h-7v6"/><rect x="61" y="60" width="8" height="17" rx="3" fill="currentColor"/></g>',
-  // Mur, la brique que l'on pose
-  maconnerie: '<g fill="currentColor"><rect x="23" y="65" width="15" height="11" rx="1.500"/><rect x="40.500" y="65" width="15" height="11" rx="1.500"/><rect x="58" y="65" width="15" height="11" rx="1.500"/><rect x="23" y="51.500" width="7" height="11" rx="1.500"/><rect x="32.500" y="51.500" width="15" height="11" rx="1.500"/><rect x="50" y="51.500" width="15" height="11" rx="1.500"/><rect x="67.500" y="51.500" width="5.500" height="11" rx="1.500"/><rect x="23" y="38" width="15" height="11" rx="1.500"/></g><rect class="acc" x="43" y="30" width="18" height="13" rx="1.500" transform="rotate(-12 52 36.500)"/>',
+  plomberie: { color: 'v', glint: 66, accentGlint: 99.5,
+    tool: '<rect x="24" y="38" width="4.5" height="21" rx="1.5"/><path d="M30.3 43.5H38.5C39 41.3 40 40 41.3 39H50.7C52 40 53 41.3 53.5 43.5H57C65.5 43.5 71 49 71 57.5V60H61V58.2C61 55 59.3 53.5 56.3 53.5H30.3Z"/><path d="M35.5 27.5H56.5A2.25 2.25 0 0 1 56.5 32H48V34H50.5V37.2H41.5V34H44V32H35.5A2.25 2.25 0 0 1 35.5 27.5Z"/><rect x="59.5" y="61.7" width="13" height="3" rx="1.2"/>',
+    accent: '<path d="M66 66.8C69.6 71.3 71.3 74 71.3 76.7A5.3 5.3 0 0 1 60.7 76.7C60.7 74 62.4 71.3 66 66.8Z"/>' },
+  // Cadenas, entrée de clé détourée
+  serrurerie: { color: 'r', glint: 74,
+    tool: '<path d="M35 49V41.5A13 13 0 0 1 61 41.5V49H55.8V41.5A7.8 7.8 0 0 0 40.2 41.5V49Z"/><path fill-rule="evenodd" d="M31 50.8H65A3 3 0 0 1 68 53.8V74A5 5 0 0 1 63 79H33A5 5 0 0 1 28 74V53.8A3 3 0 0 1 31 50.8ZM48 55.5A6.1 6.1 0 0 1 52 66.2L53.700 74.5H42.300L44 66.2A6.1 6.1 0 0 1 48 55.5Z"/>',
+    accent: '<path d="M48 57A4.6 4.6 0 0 1 50.3 65.6L51.8 73H44.2L45.7 65.6A4.6 4.6 0 0 1 48 57Z"/>' },
+  // Rouleau et peinture, une seule coulure
+  renovation: { color: 'v', glint: 60, accentGlint: 73,
+    tool: '<rect x="25" y="32" width="3" height="12" rx="1.2"/><rect x="29.7" y="30.5" width="29" height="15" rx="1.8"/><rect x="60.4" y="32" width="3" height="12" rx="1.2"/><path d="M64.6 36.6H70.5A2.5 2.5 0 0 1 73 39.1V50.5A2.5 2.5 0 0 1 70.5 53H68.7V57.5H66V52.8A2.5 2.5 0 0 1 68.5 50.3H70.3V39.3H64.6Z"/><path d="M65.8 59H69A1.5 1.5 0 0 1 70.5 60.5L71.2 75.5A3 3 0 0 1 68.2 78.6H66.6A3 3 0 0 1 63.6 75.5L64.3 60.5A1.5 1.5 0 0 1 65.8 59Z"/>',
+    accent: '<path d="M30.5 47.3H58V66.5A1.5 1.5 0 0 1 56.5 68H43.6C41.3 68 41.1 69.9 41.1 71.6V76.2A2.3 2.3 0 0 1 36.5 76.2V71.6C36.5 69.9 36.3 68 34 68H32A1.5 1.5 0 0 1 30.5 66.5Z"/>' },
+  // Truelle sur un mur, une brique rouge
+  maconnerie: { color: 'r', glint: 59, accentGlint: 80,
+    tool: '<g transform="translate(46.3 57.6) scale(1.1) translate(-48 -56.5)"><path d="M28.9 51.6C28 52.4 28.4 53.3 29.6 53.1L50.4 53.1C52.6 53 54.1 51.1 53.2 49.1L47.7 36.7C46.8 34.7 44.3 34.6 42.8 36.1Z"/><path d="M51.1 41.1L55.7 39.1L56.8 41.6L52.2 43.7Z"/><path d="M56.3 37.3L67 32.5A2.8 2.8 0 0 1 69.2 37.6L58.5 42.4Z"/></g><rect x="23" y="60" width="15" height="9" rx="1"/><rect x="58" y="60" width="15" height="9" rx="1"/><rect x="23" y="71" width="6.5" height="9" rx="1"/><rect x="31.5" y="71" width="15.5" height="9" rx="1"/><rect x="49" y="71" width="15.5" height="9" rx="1"/><rect x="66.5" y="71" width="6.5" height="9" rx="1"/>',
+    accent: '<rect x="40" y="60" width="16" height="9" rx="1"/>' },
   // Scie et planche
-  menuiserie: '<rect class="acc" x="22" y="66" width="51" height="10" rx="2"/><path fill="currentColor" d="M22 47.500 56 38v22l-3.400-3.500-3.400 3.500-3.400-3.500-3.400 3.500-3.400-3.500-3.400 3.500-3.400-3.500-3.400 3.500-3.400-3.500L22 60z"/><path fill="currentColor" fill-rule="evenodd" d="M58 35h9a7 7 0 0 1 7 7v13a7 7 0 0 1-7 7h-9Zm5.500 7.500v12H66a2.500 2.500 0 0 0 2.500-2.500v-7a2.500 2.500 0 0 0-2.500-2.500Z"/>',
+  menuiserie: { color: 'j', glint: 71, accentGlint: 88,
+    tool: '<path d="M21.1 52.7 53.6 37.5L57 58.7L53.5 55 51.3 59.6L47.8 55.9 45.6 60.5L42.1 56.8 39.9 61.4L36.4 57.7 34.3 62.3L30.8 58.6 28.6 63.2L25.1 59.5 22.4 61.1Z"/><path fill-rule="evenodd" d="M55.2 35.7L63.7 34.3C68.2 33.6 71.3 35.7 72.5 40L75.4 50.2C76.7 55.1 74.6 58.4 70.2 59.1L59.1 60.9ZM61.8 41.2L63.8 53.6L67.2 53C69.2 52.7 69.9 51.6 69.4 49.6L67.5 42.9C67.1 41.2 66 40.6 64.5 40.8Z"/>',
+    accent: '<path d="M23 70H42.5V75.5H44.5V70H73A1.5 1.5 0 0 1 74.5 71.5V77.5A1.5 1.5 0 0 1 73 79H23A1.5 1.5 0 0 1 21.5 77.5V71.5A1.5 1.5 0 0 1 23 70Z"/>' },
 };

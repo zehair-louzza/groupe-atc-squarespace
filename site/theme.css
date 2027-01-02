@@ -180,10 +180,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--g);box-shadow:0 0 0 4
 
 /* Icônes de la marque : maison aux trois couleurs du logo, outil à l'intérieur */
 .tool-icon,.house-icon{flex:none;display:block}
-.house-icon{color:var(--tool,#232323)}
-.h-y{stroke:#FDD23C}.h-r{stroke:#FF5757}.h-g{stroke:#00BF63}
-.house-icon .acc{fill:var(--c,var(--accent))}
-.house-electricite{--c:#FDD23C}.house-plomberie{--c:#00BF63}.house-serrurerie{--c:#FF5757}.house-renovation{--c:#00BF63}.house-maconnerie{--c:#FF8A3D}.house-menuiserie{--c:#D9A066}
+.house-icon{--glint:.62;--glint-2:.76}
+:is(.step-icon,.atc-icon) .house-icon{--glint:.86;--glint-2:.94}
 .house-icon .tool{transition:transform .25s ease;transform-origin:50% 60%}
 @media (hover:hover){:is(.value-card,.step-card,.clientele-card,.service-card,.atc-trade):hover .house-icon .tool{transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.house-icon .tool{transition:none}}
