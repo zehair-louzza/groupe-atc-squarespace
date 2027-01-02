@@ -17,7 +17,7 @@ test('les icônes reprennent la maison du logo, décoratives et sans contenu act
   const svg = houseIcon('hard-hat', 64);
   assert.match(svg, /aria-hidden="true"/);
   assert.match(svg, /#FDD23C.*#FF5757.*#00BF63/);
-  assert.doesNotMatch(svg, /<script|href=|<mask/);
+  assert.doesNotMatch(svg, /<script|href="(?!#)|<mask/);
 });
 
 test('les dégradés des icônes ont un identifiant unique sur chaque page', () => {
@@ -25,6 +25,12 @@ test('les dégradés des icônes ont un identifiant unique sur chaque page', () 
     const html = page(p), ids = [...html.matchAll(/ id="(hi\d+\w)"/g)].map(m => m[1]);
     assert.ok(ids.length);
     assert.equal(new Set(ids).size, ids.length);
-    for (const [, ref] of html.matchAll(/url\(#(hi\d+\w)\)/g)) assert.ok(ids.includes(ref), ref);
+    for (const [, ref] of html.matchAll(/(?:url\(|href=")#(hi\d+\w)/g)) assert.ok(ids.includes(ref), ref);
   }
+});
+
+test('le relief est réservé aux grandes icônes', () => {
+  assert.match(houseIcon('plomberie', 200), /<use href="#hi\d+s"/);
+  assert.match(houseIcon('briefcase', 68), /<use href="#hi\d+s"/);
+  assert.doesNotMatch(houseIcon('plomberie', 44), /<use|radialGradient/);
 });
