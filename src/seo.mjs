@@ -16,9 +16,9 @@ export const DEPARTEMENTS = [
 /** Liste lisible des départements, ex. « Paris (75), Seine-et-Marne (77)… » */
 export const departementsText = () => DEPARTEMENTS.map(([c, n]) => `${n} (${c})`).join(', ');
 
-function postalAddress(config) {
-  // « 9 RUE DES COLONNES, 75002 PARIS »
-  const [street, rest = ''] = config.address.split(',').map(s => s.trim());
+// « 9 RUE DES COLONNES, 75002 PARIS » → adresse structurée
+function postalAddress(address) {
+  const [street, rest = ''] = address.split(',').map(s => s.trim());
   const [, postalCode = '', city = ''] = rest.match(/^(\d{5})\s+(.+)$/) || [];
   return { '@type': 'PostalAddress', streetAddress: street, postalCode, addressLocality: city.charAt(0) + city.slice(1).toLowerCase(), addressRegion: 'Île-de-France', addressCountry: 'FR' };
 }
@@ -50,7 +50,12 @@ function organization(config, base) {
     image: [`${base}/assets/visuels/hero-technicien.webp`],
     telephone: config.phone,
     email: config.email,
-    address: postalAddress(config),
+    // Adresse d’activité = bureau (comme la fiche Google) ; le siège est une domiciliation.
+    address: postalAddress(config.officeAddress),
+    location: [
+      { '@type': 'Place', name: 'Bureau', address: postalAddress(config.officeAddress) },
+      { '@type': 'Place', name: 'Siège social', address: postalAddress(config.address) },
+    ],
     areaServed: areaServed(),
     foundingDate: legal.sireneRegistrationDate,
     vatID: legal.vatNumber,
@@ -164,7 +169,8 @@ export function llmsTxt(config, pages) {
 - Équipe : ${config.teamExperienceStatement}
 - Engagements : ${config.keyCommitments.map(k => k.value + " " + k.label).join(" ; ")}
 - Partenariat professionnel (B2B, contrat cadre multi-sites) : ${base}/partenariat.html
-- Siège : ${config.address}.
+- Siège social : ${config.address}.
+- Bureau : ${config.officeAddress}.
 - Téléphone : ${config.phoneDisplay} · Courriel : ${config.email}
 - Demande de devis : ${base}/contact.html
 - ${config.formerBrand} et ${config.brand} sont la même société (changement de dénomination sociale, sans création d’une nouvelle entreprise).

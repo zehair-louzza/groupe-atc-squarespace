@@ -12,6 +12,7 @@ test('User-confirmed identity and contacts are copied exactly',()=>{
   assert.equal(config.email,'contact@anelecgroupe.com');
   assert.equal(config.phone,'+33184809385');
   assert.equal(config.address,'9 RUE DES COLONNES, 75002 PARIS');
+  assert.equal(config.officeAddress,'36 RUE HÉLÈNE COCHENNEC, 93300 AUBERVILLIERS');
 });
 test('No invented projects are published',()=>{
   assert.equal(config.features.projects,false);
@@ -284,4 +285,17 @@ test('Mentions légales : hébergeur identifié avec adresse et téléphone',()=
   const block=h.slice(h.indexOf('id="hebergeur"'),h.indexOf('id="activite"'));
   for(const v of [host.name,host.address,host.phoneDisplay,`tel:${host.phone}`])assert.ok(block.includes(v),v);
   assert.match(host.phone,/^\+\d{8,15}$/);
+});
+
+test('Bureau et siège : distingués et identiques partout',()=>{
+  const c=JSON.parse(fs.readFileSync('data/site.json','utf8'));
+  for(const f of fs.readdirSync('site').filter(f=>f.endsWith('.html')&&f!=='404.html')){
+    const h=fs.readFileSync('site/'+f,'utf8');
+    assert.ok(h.includes(c.address)&&h.includes(c.officeAddress),f);
+  }
+  const h=fs.readFileSync('site/index.html','utf8');
+  const g=[...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m=>{const j=JSON.parse(m[1]);return j['@graph']||[j]});
+  const org=g.find(n=>n.sameAs?.includes(c.googleProfile));
+  assert.deepEqual([org.address.streetAddress,org.address.postalCode,org.address.addressLocality],['36 RUE HÉLÈNE COCHENNEC','93300','Aubervilliers']);
+  assert.ok(org.location.some(p=>p.name==='Siège social'&&p.address.postalCode==='75002'));
 });

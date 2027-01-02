@@ -146,6 +146,6 @@ Décrivez vos sites et vos besoins : nous revenons vers vous avec une propositio
 
 ---
 
-GROUPE ATC (anciennement ANELEC) · 9 RUE DES COLONNES, 75002 PARIS · [01 84 80 93 85](tel:+33184809385) · [contact@anelecgroupe.com](mailto:contact@anelecgroupe.com)
+GROUPE ATC (anciennement ANELEC) · Siège social : 9 RUE DES COLONNES, 75002 PARIS · Bureau : 36 RUE HÉLÈNE COCHENNEC, 93300 AUBERVILLIERS · [01 84 80 93 85](tel:+33184809385) · [contact@anelecgroupe.com](mailto:contact@anelecgroupe.com)
 
 Page d’origine : https://anelecgroupe.com/partenariat.html · Plan pour agents : https://anelecgroupe.com/llms.txt

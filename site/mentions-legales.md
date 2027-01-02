@@ -29,6 +29,8 @@ Le site anelecgroupe.com est édité par :
 
 - **Siège social** : 9 RUE DES COLONNES, 75002 PARIS
 
+- **Bureau** : 36 RUE HÉLÈNE COCHENNEC, 93300 AUBERVILLIERS
+
 - **RCS** : 933 108 607 RCS Paris
 
 - **SIREN** : 933 108 607
@@ -110,6 +112,6 @@ Mise à jour : 2 janvier 2027.
 
 ---
 
-GROUPE ATC (anciennement ANELEC) · 9 RUE DES COLONNES, 75002 PARIS · [01 84 80 93 85](tel:+33184809385) · [contact@anelecgroupe.com](mailto:contact@anelecgroupe.com)
+GROUPE ATC (anciennement ANELEC) · Siège social : 9 RUE DES COLONNES, 75002 PARIS · Bureau : 36 RUE HÉLÈNE COCHENNEC, 93300 AUBERVILLIERS · [01 84 80 93 85](tel:+33184809385) · [contact@anelecgroupe.com](mailto:contact@anelecgroupe.com)
 
 Page d’origine : https://anelecgroupe.com/mentions-legales.html · Plan pour agents : https://anelecgroupe.com/llms.txt

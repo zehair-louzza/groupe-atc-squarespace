@@ -41,7 +41,7 @@ export function pageMarkdown(config, page, body) {
     .replace(/^(\s*\d+\.)\s+0\d\s*(?=\*\*)/gm, '$1 ')
     .replace(/^(\s*-) {2,}/gm, '$1 ').replace(/\)\[/g, ') [')
     .replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n').trim();
-  return `${text}\n\n---\n\n${config.brand} (anciennement ${config.formerBrand}) · ${config.address} · [${config.phoneDisplay}](tel:${config.phone}) · [${config.email}](mailto:${config.email})\n\nPage d’origine : ${base}/${page.file === 'index.html' ? '' : page.file} · Plan pour agents : ${base}/llms.txt\n`;
+  return `${text}\n\n---\n\n${config.brand} (anciennement ${config.formerBrand}) · Siège social : ${config.address} · Bureau : ${config.officeAddress} · [${config.phoneDisplay}](tel:${config.phone}) · [${config.email}](mailto:${config.email})\n\nPage d’origine : ${base}/${page.file === 'index.html' ? '' : page.file} · Plan pour agents : ${base}/llms.txt\n`;
 }
 
 /* --- Outils -------------------------------------------------------------- */
@@ -68,7 +68,7 @@ export function mcpData(config) {
     ],
     company: {
       nom: config.brand, anciennementConnuSous: config.formerBrand, formeJuridique: legal.legalFormFull, siren: legal.siren, siret: legal.headquartersSiret, tva: legal.vatNumber,
-      adresse: config.address, telephone: config.phone, courriel: config.email, site: `${base}/`,
+      siegeSocial: config.address, bureau: config.officeAddress, telephone: config.phone, courriel: config.email, site: `${base}/`,
       zone: DEPARTEMENTS.map(([code, nom]) => ({ code, nom })),
       engagements: config.keyCommitments.map(k => `${k.value} ${k.label}`), ficheOfficielle: legal.sources.official, mentionsLegales: `${base}/mentions-legales.html`,
     },

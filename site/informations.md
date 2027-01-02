@@ -16,6 +16,8 @@ GROUPE ATC est la nouvelle dénomination sociale d’ANELEC. Il s’agit de la m
 
 - **Siège social** : 9 RUE DES COLONNES, 75002 PARIS
 
+- **Bureau** : 36 RUE HÉLÈNE COCHENNEC, 93300 AUBERVILLIERS
+
 - **SIREN** : 933 108 607
 
 - **SIRET du siège** : 933 108 607 00021
@@ -64,6 +66,6 @@ Les formules présentées sont des propositions à adapter après audit. Elles n
 
 ---
 
-GROUPE ATC (anciennement ANELEC) · 9 RUE DES COLONNES, 75002 PARIS · [01 84 80 93 85](tel:+33184809385) · [contact@anelecgroupe.com](mailto:contact@anelecgroupe.com)
+GROUPE ATC (anciennement ANELEC) · Siège social : 9 RUE DES COLONNES, 75002 PARIS · Bureau : 36 RUE HÉLÈNE COCHENNEC, 93300 AUBERVILLIERS · [01 84 80 93 85](tel:+33184809385) · [contact@anelecgroupe.com](mailto:contact@anelecgroupe.com)
 
 Page d’origine : https://anelecgroupe.com/informations.html · Plan pour agents : https://anelecgroupe.com/llms.txt

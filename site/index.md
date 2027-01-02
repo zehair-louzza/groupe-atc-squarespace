@@ -107,7 +107,7 @@ Un ancrage francilien
 
 ## Proches de vos projets, en Île-de-France.
 
-Choisissez un département, puis votre commune : votre demande de devis sera pré-remplie avec la ville choisie. Siège au 9 RUE DES COLONNES, Paris 2e ; les conditions de déplacement sont précisées dans chaque proposition.
+Choisissez un département, puis votre commune : votre demande de devis sera pré-remplie avec la ville choisie. Siège social à Paris 2e, bureau à Aubervilliers (93) ; les conditions de déplacement sont précisées dans chaque proposition.
 
 Zone d’intervention : Paris (75), Seine-et-Marne (77), Yvelines (78), Essonne (91), Hauts-de-Seine (92), Seine-Saint-Denis (93), Val-de-Marne (94), Val-d’Oise (95).
 
@@ -147,6 +147,6 @@ Parlons de votre besoin
 
 ---
 
-GROUPE ATC (anciennement ANELEC) · 9 RUE DES COLONNES, 75002 PARIS · [01 84 80 93 85](tel:+33184809385) · [contact@anelecgroupe.com](mailto:contact@anelecgroupe.com)
+GROUPE ATC (anciennement ANELEC) · Siège social : 9 RUE DES COLONNES, 75002 PARIS · Bureau : 36 RUE HÉLÈNE COCHENNEC, 93300 AUBERVILLIERS · [01 84 80 93 85](tel:+33184809385) · [contact@anelecgroupe.com](mailto:contact@anelecgroupe.com)
 
 Page d’origine : https://anelecgroupe.com/ · Plan pour agents : https://anelecgroupe.com/llms.txt
