@@ -41,7 +41,7 @@
       bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
     });
     const icon = tabs[current].querySelector('.house-icon');
-    if (icon) window.IconMotion?.play(icon);
+    if (icon) window.IconMotion?.lead(icon);
     prepare((current + 1) % slides.length);
     clearTimeout(timer);
     if (!paused) timer = setTimeout(() => show(current + 1), DURATION);
@@ -52,6 +52,7 @@
     hero.classList.toggle('is-paused', p);
     pauseBtn.setAttribute('aria-label', p ? 'Reprendre le défilement' : 'Mettre le défilement en pause');
     pauseBtn.classList.toggle('on', p);
+    window.IconMotion?.pause(p);
     slides[current].querySelector('video')?.[p ? 'pause' : 'play']?.()?.catch?.(() => {});
     clearTimeout(timer);
     if (!p) timer = setTimeout(() => show(current + 1), DURATION);

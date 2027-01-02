@@ -197,6 +197,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--g);box-shadow:0 0 0 4
 /* Page Contact : le bouton « Votre projet » garde son texte blanc */
 .site-header nav a.nav-contact[aria-current="page"],.site-header nav a.nav-contact.is-current{color:#fff}
 
+/* Pause des icônes animées, dans le coin de la carte de titre */
+.motion-pause{position:absolute;top:.9rem;right:.9rem;z-index:2;width:44px;height:44px;display:grid;place-items:center;border:1px solid #6B675D;background:#fff;color:#232323;border-radius:50%;cursor:pointer}
+.motion-pause[hidden]{display:none}
+.page-intro:has(>.motion-pause)>.eyebrow{margin-right:3rem}
+.motion-pause:hover{background:#232323;color:#fff}
+.motion-pause:focus-visible{outline:3px solid #232323;outline-offset:3px}
+.motion-pause:not(.on) .icon-play,.motion-pause.on .icon-pause{display:none}
 /* États du formulaire : la maison suit le texte « Envoi en cours… », la coche ou l'alerte ouvre le message */
 .send-state{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:.7rem}
 .send-state p{margin:0}
